@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/logo-horizontal.png" width="300" alt="Star"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo-horizontal-dark.svg"><img src="brand/logo-horizontal.svg" width="300" alt="Star"></picture></p>
 
 # Star — لغة برمجة صغيرة تقراها زي الكلام
 
