@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# build output
+out/
+dist/
+build/
+*.min.js
+
+# editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# local files
+.env
+.env.*
+*.local
+*.log
