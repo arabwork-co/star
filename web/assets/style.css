@@ -40,10 +40,8 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size:
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0 6px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .logo {
-  width: 46px; height: 46px; border-radius: 14px;
-  background: linear-gradient(150deg, #b4470c, #7b2f07);
-  color: #fff; display: grid; place-items: center; font-size: 25px; font-weight: 700;
-  box-shadow: 0 8px 20px rgba(180, 71, 12, 0.26);
+  width: 46px; height: 46px; border-radius: 11px; display: block;
+  filter: drop-shadow(0 8px 14px rgba(180, 71, 12, 0.28));
 }
 .brand-name { font-size: 21px; font-weight: 800; line-height: 1.15; }
 .brand-sub { font-size: 12.5px; color: var(--muted); }
@@ -229,6 +227,8 @@ footer {
   font-size: 12.5px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
 }
 .footer-links { display: flex; gap: 8px; }
+.footer-brand { display: inline-flex; align-items: center; gap: 7px; }
+.footer-brand img { opacity: .9; }
 
 /* mobile */
 .mobile-tabs { display: none; }
