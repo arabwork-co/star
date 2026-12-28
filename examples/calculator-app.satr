@@ -1,0 +1,32 @@
+# حاسبة — الرقمين من الفورم، العملية من القايمة، والنتيجة في الصفحة
+page "حاسبة"
+  header
+    title "حاسبة" size 32
+    text "اكتب الرقمين، اختار العملية، واضغط احسب." size 14
+
+  form "الحساب" keep
+    input "الرقم الأول" name "a" type "number" required placeholder "مثال: 12"
+    input "الرقم التاني" name "b" type "number" required placeholder "مثال: 4"
+    select "العملية" name "op" required
+      option "جمع" value "جمع"
+      option "طرح" value "طرح"
+      option "ضرب" value "ضرب"
+      option "قسمة" value "قسمة"
+    send "احسب"
+
+  title "النتيجة" size 22
+
+on send "احسب"
+  let a = number (field "a")
+  let b = number (field "b")
+  let op = field "op"
+  if op == "قسمة" and b == 0
+    set "النتيجة" text "مينفعش نقسم على صفر — اكتب رقم غير الصفر."
+  else if op == "جمع"
+    set "النتيجة" text "الناتج: " + (a + b)
+  else if op == "طرح"
+    set "النتيجة" text "الناتج: " + (a - b)
+  else if op == "ضرب"
+    set "النتيجة" text "الناتج: " + (a * b)
+  else
+    set "النتيجة" text "الناتج: " + (a / b)

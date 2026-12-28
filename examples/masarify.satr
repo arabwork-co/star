@@ -1,0 +1,22 @@
+# مصاريفي — متتبع مصاريف بسيط
+page "مصاريفي"
+  install "مصاريفي" background "#1F3D2B"
+  background "#F6F2EA"
+  font "Cairo"
+  color "#241C16"
+
+  header
+    title "مصاريفي" size 34 color "#1F3D2B"
+    text "سجّل كل جنيه بتصرفه، والمجموع بيتحدّث لوحده" size 15 color "#6B5B4B"
+
+  form "مصروف جديد"
+    input "اسم المصروف" name "name" placeholder "مواصلات، أكل، فاتورة…" required
+    input "المبلغ (جنيه)" name "amount" type "number" placeholder "0" required
+    send "أضف المصروف"
+
+  section "آخر المصاريف"
+    list "expenses" search "name" placeholder "دوّر على مصروف" empty "لسه مفيش مصاريف — اكتب أول واحد فوق" edit "عدّل" delete "امسح" confirm "متأكد إنك عايز تمسح المصروف؟"
+    total "expenses" field "amount" text "الإجمالي" format "arabic thousands"
+
+on send "أضف المصروف"
+  add to "expenses"

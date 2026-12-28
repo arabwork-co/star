@@ -1,0 +1,35 @@
+# صفحة محل — HTML + CSS + JS في ملف واحد
+page "فطير بابا"
+  background "#FFF8EF"
+  font "Cairo"
+  color "#2B1B12"
+
+  header
+    title "فطير بابا" size 40 color "#5A2E1E"
+    text "مصر الجديدة، ميدان هليوبوليس" size 15 color "#6B5B4B"
+    button "اطلب على واتساب" whatsapp "01034409133" background "#C6A35B"
+
+  section "مشتلت"
+    item "فطير مشلتت وسط" 175
+    item "فطير مشلتت كبير" 275
+
+  section "مشروبات"
+    item "شاي" 15
+    item "كولا" 25
+
+  row
+    card "٤.٨" text "تقييم"
+    card "١٢٣" text "طلب"
+
+  divider
+
+  section "اطلب بسرعة"
+    text "دوس زيادة وعدّ الأطباق اللي هتطلبها" size 14
+    title "العداد" size 28 color "#B4470C"
+    button "زيادة" background "#2B1B12"
+
+let n = 0
+
+on click "زيادة"
+  let n = n + 1
+  set "العداد" text n

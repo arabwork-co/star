@@ -1,0 +1,34 @@
+# صفحة شخصية
+page "محمد — مطوّر"
+  background "#0F1115"
+  font "Cairo"
+  color "#EDEAE3"
+
+  header
+    title "محمد محمد" size 38 color "#FFFFFF"
+    text "ببني مواقع وتطبيقات للمحلات والمطاعم" size 16 color "#A8A29A"
+    button "كلّمني على واتساب" whatsapp "01034409133" background "#C6A35B"
+
+  row
+    card "٢٤" text "مشروع"
+    card "٣" text "سنين خبرة"
+    card "١٠٠٪" text "تسليم في الميعاد"
+
+  section "أشغل عليها"
+    text "مواقع المحلات — صفحة واحدة، سريعة، والطلب على واتساب" size 15
+    text "تطبيقات المنيو — بالعربي وبتشتغل على أي موبايل" size 15
+
+  divider
+
+  section "لينكات"
+    link "https://wa.me/201034409133" text "واتساب"
+    link "https://github.com" text "جيت هاب"
+
+  divider
+
+  section "متاح للشغل"
+    text "مشغول دلوقتي" size 15 color "#A8A29A"
+    button "شوف لو متاح" background "#C6A35B"
+
+on click "شوف لو متاح"
+  set "مشغول دلوقتي" text "أيوه متاح — ابعت واتساب على طول"

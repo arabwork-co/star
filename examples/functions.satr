@@ -1,0 +1,10 @@
+# a function that gives a value back
+function tax(amount)
+  return round(amount * 0.14)
+
+let bill = 250 + 175 + 90
+let vat = tax(bill)
+
+print "Subtotal: " + bill
+print "VAT 14%: " + vat
+print "Total: " + (bill + vat)

@@ -1,0 +1,23 @@
+# فطير بابا — a shop document
+store "فطير بابا"
+  phone "01034409133"
+  whatsapp "01034409133"
+  address "مصر الجديدة، ميدان هليوبوليس"
+  currency "EGP"
+
+  section "مشتلت"
+    item "فطير مشلتت وسط" 175
+    item "فطير مشلتت كبير" 275
+
+  section "افتكاسات البابا"
+    item "فطيرة بابا" 300
+    item "فطيرة ماما" 310
+
+  section "مشروبات"
+    item "شاي" 15
+    item "كولا" 25
+
+# plain code works in the same file
+let order = 175 + 300
+let delivery = 20
+print "Order: " + (order + delivery) + " EGP"
