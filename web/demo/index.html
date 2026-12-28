@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فطير بابا</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="brand">فطير بابا</div>
+  <div class="addr">مصر الجديدة، ميدان هليوبوليس</div>
+  <div class="badge">الطلب أونلاين على واتساب</div>
+</header>
+<main><section class="menu-section">
+      <h2>مشتلت</h2>
+      <div class="items">
+      <button class="item" type="button" data-section="0" data-item="0">
+        <span class="item-main">
+          <span class="item-name">فطير مشلتت وسط</span>
+          <span class="item-price">175 EGP</span>
+        </span>
+        <span class="add">+</span>
+      </button>
+      <button class="item" type="button" data-section="0" data-item="1">
+        <span class="item-main">
+          <span class="item-name">فطير مشلتت كبير</span>
+          <span class="item-price">275 EGP</span>
+        </span>
+        <span class="add">+</span>
+      </button></div>
+    </section><section class="menu-section">
+      <h2>افتكاسات البابا</h2>
+      <div class="items">
+      <button class="item" type="button" data-section="1" data-item="0">
+        <span class="item-main">
+          <span class="item-name">فطيرة بابا</span>
+          <span class="item-price">300 EGP</span>
+        </span>
+        <span class="add">+</span>
+      </button>
+      <button class="item" type="button" data-section="1" data-item="1">
+        <span class="item-main">
+          <span class="item-name">فطيرة ماما</span>
+          <span class="item-price">310 EGP</span>
+        </span>
+        <span class="add">+</span>
+      </button></div>
+    </section><section class="menu-section">
+      <h2>مشروبات</h2>
+      <div class="items">
+      <button class="item" type="button" data-section="2" data-item="0">
+        <span class="item-main">
+          <span class="item-name">شاي</span>
+          <span class="item-price">15 EGP</span>
+        </span>
+        <span class="add">+</span>
+      </button>
+      <button class="item" type="button" data-section="2" data-item="1">
+        <span class="item-main">
+          <span class="item-name">كولا</span>
+          <span class="item-price">25 EGP</span>
+        </span>
+        <span class="add">+</span>
+      </button></div>
+    </section></main>
+<div class="cartbar">
+  <div class="cartinner">
+    <div class="cartinfo">
+      <div id="cart-count">السلة فاضية</div>
+      <div class="carttotal" id="cart-total">0 EGP</div>
+    </div>
+    <button class="order" id="order" type="button" disabled><span>اطلب على واتساب</span></button>
+  </div>
+</div>
+<div class="sheet" id="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h3>طلبك</h3>
+      <button class="close" id="close" type="button">×</button>
+    </div>
+    <div id="cart-lines"></div>
+    <div class="sum"><span>الإجمالي</span><span id="sheet-total">0</span></div>
+  </div>
+</div>
+<footer class="shop">فطير بابا · الطلب على واتساب</footer>
+<script src="./store.js"></script>
+</body>
+</html>

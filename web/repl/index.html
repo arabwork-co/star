@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Star — التيرمنال (اكتب أمر وشوف الناتج)</title>
+  <meta name="description" content="تيرمنال Star في المتصفح: اكتب أمر، اضغط Enter، وشوف الناتج على طول. نفس اللغة اللي في البلاي جراوند — من غير تثبيت." />
+  <meta name="theme-color" content="#f7f4ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css?v=10" />
+  <link rel="stylesheet" href="../assets/terminal.css?v=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4470c'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Tahoma' fill='white' text-anchor='middle'%3E%D8%B3%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">★</div>
+        <div>
+          <div class="brand-name">Star</div>
+          <div class="brand-sub">تيرمنال في المتصفح — من غير تثبيت</div>
+        </div>
+      </div>
+      <div class="top-links">
+        <a class="chip" href="../">البلاي جراوند</a>
+        <a class="chip" href="../docs/">الوثائق</a>
+        <button class="chip" id="clear" type="button">امسح الجلسة</button>
+      </div>
+    </header>
+
+    <section class="repl-hero">
+      <h1>اكتب أمر، دوس Enter، وشوف <span>الناتج على طول</span></h1>
+      <p>نفس لغة Star، بس في تيرمنال: كل أمر بيتنفّذ لوحده، والمتغيرات بتفضل معاك لآخر الجلسة. اكتب تعبير زي <code>price * 2</code> يشوفك قيمته، ولو غلطت هتلاقي الخطأ بالعربي ومعاه رقم الأمر والتلميح.</p>
+    </section>
+
+    <main class="repl-grid">
+      <section class="term" aria-label="تيرمنال Star">
+        <div class="term-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="term-title">star · تيرمنال</span>
+          <span class="term-state" id="term-state">جاهز</span>
+        </div>
+
+        <div class="term-body" id="scroll"></div>
+
+        <form class="term-input" id="run-form" autocomplete="off">
+          <span class="mark">&raquo;</span>
+          <input id="line" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off"
+                 placeholder="let price = 175" aria-label="أمر الكود" />
+          <button class="term-run" id="run" type="submit">شغّل ▶</button>
+        </form>
+
+        <div class="term-foot">
+          Enter يشغّل · <code>↑</code> <code>↓</code> ترجع للأوامر اللي كتبتها · بلوك؟ اكتب <code>repeat 3</code>، بعدها أوامر متزوّغة، واقفله بـ Enter على خانة فاضية
+        </div>
+      </section>
+
+      <aside class="repl-side">
+        <div class="side-card">
+          <h3>حمّل مثال</h3>
+          <p>المثال بيتحمّل في الجلسة كلها ويتشغّل مرة واحدة، وتشوف طباعته تحت.</p>
+          <select id="examples" class="example-select" aria-label="أمثلة جاهزة"></select>
+        </div>
+
+        <div class="side-card">
+          <h3>جرّب بسرعة</h3>
+          <div class="quick" id="quick">
+            <button type="button">let price = 175</button>
+            <button type="button">price * 2</button>
+            <button type="button">print "أهلاً"</button>
+            <button type="button">length "مرحبا"</button>
+            <button type="button">repeat 3</button>
+          </div>
+        </div>
+
+        <div class="side-card" id="preview-card" hidden>
+          <h3>معاينة الصفحة</h3>
+          <p>الجلسة فيها <code>page</code> — الصفحة اللي بيبنيها الكود:</p>
+          <iframe class="preview-frame" id="preview" sandbox="allow-scripts allow-modals" title="معاينة الصفحة"></iframe>
+        </div>
+
+        <div class="side-card">
+          <h3>إزاي بيشتغل</h3>
+          <p>كل مرة بتدوس Enter، التيرمنال بيترجم كل أوامر الجلسة من الأول ويشغّلها، وبيوريك ناتج الأمر الجديد بس — عشان كده المتغيرات والدوال بتفضل موجودة.</p>
+          <div class="side-links">
+            <a class="chip" href="../">البلاي جراوند</a>
+            <a class="chip" href="../docs/">الوثائق</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Star · v0.3 · اتعمل في Arab Work</span>
+      <span class="footer-links">
+        <a href="../">البلاي جراوند</a>
+        <span>·</span>
+        <a href="../docs/">الوثائق</a>
+        <span>·</span>
+        <a href="../masarify/">تطبيق مصاريفي</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module" src="./repl.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهامي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{line-height:1.75;-webkit-font-smoothing:antialiased}
+.page{max-width:820px;margin:0 auto;padding:0 20px 48px}
+header.hero{padding:30px 0 20px}
+h1,h2,h3,p{margin:0}
+.title{font-weight:800;line-height:1.25;letter-spacing:-.4px;margin-bottom:8px}
+.text{color:#6b5b4b;margin-bottom:10px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;font-family:inherit;font-size:15px;font-weight:800;color:#fff;background:#b4470c;border-radius:12px;padding:13px 22px;cursor:pointer;margin:10px 0 4px;text-decoration:none}
+.button:hover{filter:brightness(.94)}
+.section{margin:26px 0}
+.section h2{font-size:15px;font-weight:800;color:#b4470c;margin:0 0 10px}
+.item{color:#2b1b12;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:13px 15px;margin-bottom:8px}
+.item-name{font-weight:700;font-size:15px}
+.item-price{font-weight:800;font-size:14px;color:#8a6a3f;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.column{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.card{color:#2b1b12;flex:1 1 120px;background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:14px 16px;text-align:center}
+.card strong{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.card span{display:block;font-size:12.5px;color:#6b5b4b;margin-top:4px}
+.image{display:block;max-width:100%;border-radius:12px;margin:12px 0}
+.link{color:#b4470c;font-weight:700;text-decoration:none;display:inline-block;margin:8px 0}
+.link:hover{text-decoration:underline}
+.divider{border:0;border-top:1px solid #e6dfd2;margin:20px 0}
+.satr-form{background:#fff;border:1px solid #e6dfd2;border-radius:16px;padding:16px;margin:18px 0;color:#2b1b12}
+.satr-form h2{font-size:16px;font-weight:800;color:#b4470c;margin:0 0 10px}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:12.5px;font-weight:700;color:#6b5b4b;margin-bottom:4px}
+.field input,.field textarea{width:100%;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid #e0d8c9;border-radius:10px;background:#fffdf8;color:#2b1b12}
+.field input:focus,.field textarea:focus{outline:2px solid #c6a35b;outline-offset:1px}
+.satr-send{width:100%;margin-top:4px}
+.satr-msg{margin:10px 0 0;font-size:13.5px;font-weight:800;color:#2f7d4f}
+.satr-msg.bad{color:#b4470c}
+.satr-list{background:#fff;border:1px solid #e6dfd2;border-radius:16px;padding:6px 14px;margin:14px 0}
+.satr-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed #ece3d2}
+.satr-row:last-child{border-bottom:0}
+.satr-row-main{font-weight:700;font-size:15px;flex:1 1 auto}
+.satr-row-meta{font-weight:800;font-size:14px;color:#8a6a3f;white-space:nowrap}
+.satr-del{border:0;background:#f4ece0;color:#b4470c;font-family:inherit;font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer}
+.satr-del:hover{background:#efe1cf}
+.satr-empty{margin:14px 0;font-size:14px;color:#6b5b4b}
+.satr-search{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;margin:10px 0 4px;border:1px solid #e0d8c9;border-radius:10px;background:#fffdf8;color:#2b1b12}
+.satr-search:focus{outline:2px solid #c6a35b;outline-offset:1px}
+.satr-nomatch{margin:14px 0;font-size:14px;color:#8a7f70}
+.satr-select{width:100%;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid #e0d8c9;border-radius:10px;background:#fffdf8;color:#2b1b12;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8a7f70 50%),linear-gradient(135deg,#8a7f70 50%,transparent 50%);background-position:calc(0% + 18px) calc(50% + 2px),calc(0% + 23px) calc(50% + 2px);background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+[dir="rtl"] .satr-select{background-position:calc(0% + 18px) calc(50% + 2px),calc(0% + 23px) calc(50% + 2px)}
+.satr-select:focus{outline:2px solid #c6a35b;outline-offset:1px}
+.satr-output{margin:14px 0;padding:12px 14px;background:#241c16;color:#f6f2ea;border-radius:12px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;min-height:44px;max-height:240px;overflow:auto;direction:rtl;text-align:right}
+.satr-console{position:fixed;inset-inline:0;bottom:0;max-height:132px;overflow:auto;background:rgba(36,28,22,.96);color:#f6f2ea;font-size:13px;line-height:1.7;padding:10px 16px;white-space:pre-wrap;direction:rtl;text-align:right;z-index:60}
+.satr-edit{border:0;background:transparent;color:#1F3D2B;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px}
+.satr-edit:hover{background:#eef3ee}
+.satr-msg.edit{color:#8a5a00}
+.satr-totalbox{display:flex;align-items:center;justify-content:space-between;background:#2b1b12;color:#fff;border-radius:14px;padding:13px 16px;margin:14px 0;font-weight:800;font-size:15px}
+.satr-totalbox b{font-size:18px;color:#e8c98a}
+.satr-install{position:fixed;inset-inline:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:10px 12px;box-shadow:0 12px 34px rgba(20,16,10,.18);z-index:40;max-width:520px;margin:0 auto}
+.satr-install[hidden]{display:none}
+.satr-install-txt{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.satr-install-txt b{font-size:14px;font-weight:800;color:#2b1b12}
+.satr-install-txt span{font-size:12px;color:#6b5b4b;line-height:1.5}
+.satr-install-btn{border:0;background:#1F3D2B;color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.satr-install-btn[hidden]{display:none}
+.satr-install-x{border:0;background:transparent;color:#8a7f70;font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+body{background:#F7F5F0;color:#1F1B16;font-family:"Cairo", "Cairo", "Segoe UI", Tahoma, sans-serif}
+.e1{font-size:32px;color:#243B2E}
+.e2{font-size:15px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero e0">
+<h1 class="title e1" data-satr="مهامي">مهامي</h1>
+<p class="text e2" data-satr="اكتب المهمة واضغط أضف">اكتب المهمة واضغط أضف</p>
+</header>
+<form class="satr-form e3" data-satr="مهمة جديدة" data-send-label="أضف المهمة">
+<h2>مهمة جديدة</h2>
+<label class="field"><span>المهمة</span><input data-field="name" data-label="المهمة" type="text" data-required="1" placeholder="مثلاً: أروح الجيم"></label>
+<button class="button satr-send" type="submit">أضف المهمة</button>
+<p class="satr-msg" hidden></p>
+</form>
+<section class="section e4" data-satr="المهام">
+<h2>المهام</h2>
+<div class="satr-list e5" data-list="tasks" data-delete="خلصت">
+
+<div class="satr-rows"></div>
+<p class="satr-empty" hidden>مفيش مهام لسه</p>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-wa]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      var digits = String(this.getAttribute('data-wa') || '').replace(/D/g, '');
+      if (digits.charAt(0) === '0' && digits.length === 11) digits = '20' + digits.slice(1);
+      window.open('https://wa.me/' + digits, '_blank');
+    });
+  }
+
+  var handlers = {};
+  var current = {};
+  var forms = document.querySelectorAll('.satr-form');
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function key(name) { return 'satr:list:' + name; }
+  function load(name) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(key(name)) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+  function save(name, rows) {
+    try { localStorage.setItem(key(name), JSON.stringify(rows)); } catch (e) {}
+  }
+  function normalizeDigits(value) {
+    return String(value == null ? '' : value)
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/٫/g, '.')
+      .replace(/٬/g, '')
+      .replace(/،/g, '');
+  }
+  function numberOf(value) {
+    var n = parseFloat(normalizeDigits(value).replace(/[^0-9.-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  var pretty = function formatTotal(value, style) {
+  var rounded = Math.round(Number(value) * 100) / 100;
+  var parts = String(style || 'thousands').toLowerCase().split(/\s+/);
+  var text = parts.indexOf('plain') !== -1
+    ? String(rounded)
+    : rounded.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (parts.indexOf('arabic') !== -1) {
+    text = text.replace(/[0-9]/g, function (d) { return String.fromCharCode(0x0660 + Number(d)); })
+      .replace(/\./g, '\u066B')
+      .replace(/,/g, '\u066C');
+  }
+  return text;
+};
+
+  function renderLists() {
+    var lists = document.querySelectorAll('[data-list]');
+    for (var i = 0; i < lists.length; i++) {
+      var node = lists[i];
+      var name = node.getAttribute('data-list');
+      var all = load(name).slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      var box = node.querySelector('.satr-rows');
+      var empty = node.querySelector('.satr-empty');
+      var del = node.getAttribute('data-delete');
+      var searchField = node.getAttribute('data-search');
+      var searchBox = node.querySelector('.satr-search');
+      var noMatch = node.querySelector('.satr-nomatch');
+      var rows = all;
+      if (searchField && searchBox) {
+        var query = normalizeDigits(String(searchBox.value || '')).trim().toLowerCase();
+        if (query) {
+          rows = all.filter(function (row) {
+            return normalizeDigits(String(row[searchField] == null ? '' : row[searchField])).toLowerCase().indexOf(query) !== -1;
+          });
+        }
+      }
+      if (!all.length) {
+        if (box) box.innerHTML = '';
+        if (empty) empty.hidden = false;
+        if (noMatch) noMatch.hidden = true;
+        continue;
+      }
+      if (empty) empty.hidden = true;
+      if (noMatch) noMatch.hidden = rows.length > 0;
+      if (!rows.length) {
+        if (box) box.innerHTML = '';
+        continue;
+      }
+      var html = '';
+      rows.forEach(function (row) {
+        var keys = Object.keys(row).filter(function (k) { return k !== 'ts' && k !== 'id'; });
+        var main = row[keys[0]] == null ? '' : row[keys[0]];
+        var meta = keys.slice(1).map(function (k) { return row[k]; }).join(' · ');
+        var edit = node.getAttribute('data-edit');
+        html += '<div class="satr-row">' +
+          '<span class="satr-row-main">' + esc(main) + '</span>' +
+          (meta ? '<span class="satr-row-meta">' + esc(meta) + '</span>' : '') +
+          (edit ? '<button class="satr-edit" type="button" data-edit-row="' + esc(row.id) + '" data-list-name="' + esc(name) + '">' + esc(edit) + '</button>' : '') +
+          (del ? '<button class="satr-del" type="button" data-del="' + esc(row.id) + '" data-list-name="' + esc(name) + '">' + esc(del) + '</button>' : '') +
+          '</div>';
+      });
+      if (box) box.innerHTML = html;
+    }
+
+    var totals = document.querySelectorAll('[data-total]');
+    for (var j = 0; j < totals.length; j++) {
+      var total = totals[j];
+      var listName = total.getAttribute('data-total');
+      var fieldName = total.getAttribute('data-total-field');
+      var sum = 0;
+      load(listName).forEach(function (row) { sum += numberOf(row[fieldName]); });
+      var out = total.querySelector('.satr-total-value');
+      if (out) out.textContent = pretty(sum, total.getAttribute('data-format'));
+    }
+  }
+
+  var editing = null;
+
+  function findRow(list, id) {
+    var rows = load(list);
+    for (var i = 0; i < rows.length; i++) if (String(rows[i].id) === String(id)) return rows[i];
+    return null;
+  }
+
+  function startEdit(list, id) {
+    var row = findRow(list, id);
+    var form = document.querySelector('.satr-form');
+    if (!row || !form) return;
+    editing = { list: list, id: String(id) };
+    var fields = form.querySelectorAll('[data-field]');
+    for (var i = 0; i < fields.length; i++) {
+      var name = fields[i].getAttribute('data-field');
+      if (row[name] != null) fields[i].value = row[name];
+    }
+    var msg = form.querySelector('.satr-msg');
+    if (msg) {
+      var keys = Object.keys(row).filter(function (k) { return k !== 'ts' && k !== 'id'; });
+      msg.hidden = false;
+      msg.className = 'satr-msg edit';
+      msg.textContent = 'بتعدّل «' + (row[keys[0]] == null ? '' : row[keys[0]]) + '» — اضغط ' + (form.getAttribute('data-send-label') || '') + ' عشان تحدّث';
+    }
+    if (form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (fields.length && fields[0].focus) fields[0].focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var editBtn = target.closest('[data-edit-row]');
+    if (editBtn) {
+      startEdit(editBtn.getAttribute('data-list-name'), editBtn.getAttribute('data-edit-row'));
+      return;
+    }
+    var btn = target.closest('[data-del]');
+    if (!btn) return;
+    var name = btn.getAttribute('data-list-name');
+    var id = btn.getAttribute('data-del');
+    var listNode = btn.closest('[data-list]');
+    var confirmText = listNode ? listNode.getAttribute('data-confirm') : '';
+    if (confirmText && typeof window.confirm === 'function' && !window.confirm(confirmText)) return;
+    save(name, load(name).filter(function (row) { return String(row.id) !== id; }));
+    if (editing && editing.id === String(id)) editing = null;
+    renderLists();
+  });
+
+  for (var f = 0; f < forms.length; f++) {
+    (function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = form.querySelector('.satr-msg');
+        function say(text, bad) {
+          if (!msg) return;
+          msg.hidden = false;
+          msg.className = 'satr-msg' + (bad ? ' bad' : '');
+          msg.textContent = text;
+        }
+        var fields = form.querySelectorAll('[data-field]');
+        var values = {};
+        for (var i = 0; i < fields.length; i++) {
+          var el = fields[i];
+          var val = String(el.value || '').trim();
+          if (el.getAttribute('data-numeric') === '1') {
+            val = normalizeDigits(val).trim();
+            var fieldLabel = el.getAttribute('data-label') || el.getAttribute('data-field');
+            if (val && !/^-?\d+(\.\d+)?$/.test(val)) {
+              return say('«' + val + '» مش رقم صح في ' + fieldLabel + ' — اكتب رقم زي 12 أو 12.5', true);
+            }
+            if (el.getAttribute('data-required') === '1' && !val) {
+              return say('اكتب رقم في ' + fieldLabel, true);
+            }
+          }
+          if (el.getAttribute('data-required') === '1' && !val) {
+            var what = el.getAttribute('data-label') || el.getAttribute('data-field');
+            return say(el.getAttribute('data-select') === '1' ? 'اختار ' + what : 'اكتب ' + what, true);
+          }
+          values[el.getAttribute('data-field')] = val;
+        }
+        current = values;
+        if (editing) {
+          var rows = load(editing.list);
+          for (var r = 0; r < rows.length; r++) {
+            if (String(rows[r].id) === editing.id) {
+              for (var k in values) { if (Object.prototype.hasOwnProperty.call(values, k)) rows[r][k] = values[k]; }
+              break;
+            }
+          }
+          save(editing.list, rows);
+          editing = null;
+          for (var c = 0; c < fields.length; c++) fields[c].value = '';
+          say(form.getAttribute('data-done') || 'اتحدّث', false);
+          renderLists();
+          return;
+        }
+        var label = form.getAttribute('data-send-label') || '';
+        var handler = handlers[label];
+        if (handler) {
+          try {
+            handler();
+          } catch (err) {
+            return say('حصلت مشكلة: ' + (err && err.message ? err.message : err), true);
+          }
+        } else {
+          var to = form.getAttribute('data-to') || '';
+          if (!to) return say('الفورم ده مش موصّل بحاجة', true);
+          var q = Object.keys(values).map(function (k) {
+            return encodeURIComponent(k) + '=' + encodeURIComponent(values[k]);
+          }).join('&');
+          window.location.href = to + (to.indexOf('?') === -1 ? '?' : '&') + q;
+          return;
+        }
+        for (var j = 0; j < fields.length; j++) fields[j].value = '';
+        say(form.getAttribute('data-done') || 'تم', false);
+        renderLists();
+      });
+    })(forms[f]);
+  }
+
+  function findLabelled(label) {
+    var all = document.querySelectorAll('[data-satr]');
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].getAttribute('data-satr') === label) return all[i];
+    }
+    return null;
+  }
+
+  var consoleBox = null;
+  function printLine(text) {
+    var out = document.querySelector('[data-output]');
+    if (!out) {
+      if (!consoleBox) {
+        consoleBox = document.createElement('div');
+        consoleBox.className = 'satr-console';
+        document.body.appendChild(consoleBox);
+      }
+      out = consoleBox;
+    }
+    out.textContent = out.textContent ? out.textContent + "\n" + text : text;
+    out.scrollTop = out.scrollHeight;
+  }
+
+  window.__satrPage = {
+    field: function (name) { return current[name] == null ? '' : current[name]; },
+    printLine: printLine,
+    pretty: pretty,
+    setVisible: function (label, flag) {
+      var el = findLabelled(label);
+      if (el) el.hidden = !flag;
+    },
+    addRow: function (list) {
+      var rows = load(list);
+      var row = { id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now() };
+      for (var k in current) { if (Object.prototype.hasOwnProperty.call(current, k)) row[k] = current[k]; }
+      rows.push(row);
+      save(list, rows);
+      renderLists();
+    },
+    render: renderLists,
+  };
+  window.__satrOnSend = function (label, fn) { handlers[label] = fn; };
+
+  document.addEventListener('input', function (e) {
+    var target = e.target;
+    if (target && target.classList && target.classList.contains('satr-search')) renderLists();
+  });
+
+  renderLists();
+})();
+</script>
+<script>
+// Generated by satr v0.1.0 from page.satr. Do not edit by hand.
+// Run it with: node <this file>
+"use strict";
+var __SRC = ["# قايمة مهام","page \"مهامي\"","  background \"#F7F5F0\"","  font \"Cairo\"","  color \"#1F1B16\"","","  header","    title \"مهامي\" size 32 color \"#243B2E\"","    text \"اكتب المهمة واضغط أضف\" size 15","","  form \"مهمة جديدة\"","    input \"المهمة\" name \"name\" placeholder \"مثلاً: أروح الجيم\" required","    send \"أضف المهمة\"","","  section \"المهام\"","    list \"tasks\" empty \"مفيش مهام لسه\" delete \"خلصت\"","","on send \"أضف المهمة\"","  add to \"tasks\"",""];
+
+var __satr = (function () {
+  var IS_NODE = typeof process !== "undefined" && process.versions && process.versions.node;
+  var SRC = [];
+
+  function typeName(value) {
+    if (value === null || value === undefined) return "لا شيء";
+    if (Array.isArray(value)) return "قائمة";
+    if (typeof value === "number") return "رقم";
+    if (typeof value === "string") return "نص";
+    if (typeof value === "boolean") return "صح/غلط";
+    if (typeof value === "function") return "دالة";
+    return "حاجة";
+  }
+
+  function format(value) {
+    if (value === null || value === undefined) return "لا شيء";
+    if (typeof value === "number") {
+      if (!isFinite(value)) return "رقم مش معروف";
+      return String(Math.round(value * 1e6) / 1e6);
+    }
+    if (typeof value === "boolean") return value ? "true" : "false";
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) return "[" + value.map(format).join(", ") + "]";
+    if (typeof value === "function") return "دالة " + (value.name || "بدون اسم");
+    return String(value);
+  }
+
+  function truthy(value) {
+    if (value === null || value === undefined) return false;
+    if (typeof value === "boolean") return value;
+    if (typeof value === "number") return value !== 0;
+    if (typeof value === "string") return value.length > 0;
+    if (Array.isArray(value)) return value.length > 0;
+    return true;
+  }
+
+  function satrError(message, hint, line, text) {
+    var error = new Error(message);
+    error.name = "SatrError";
+    error.satrMessage = message;
+    error.satrHint = hint || "";
+    error.satrLine = line;
+    error.satrText = text || "";
+    return error;
+  }
+
+  function readLine(promptText) {
+    if (!IS_NODE) {
+      if (typeof window !== "undefined" && window.prompt) {
+        var answer = window.prompt(promptText);
+        return answer === null ? "" : answer;
+      }
+      return "";
+    }
+    try {
+      var childProcess = require("child_process");
+      process.stdout.write(promptText);
+      var out = childProcess.execFileSync("sh", ["-c", "IFS= read -r line; printf %s \"$line\""], {
+        stdio: ["inherit", "pipe", "inherit"],
+      });
+      return String(out);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  var api = {
+    line: 0,
+    steps: 0,
+    maxSteps: 1000000,
+    setSource: function (lines) { SRC = lines; },
+    fail: function (message, hint) {
+      throw satrError(message, hint, this.line, SRC[this.line - 1] || "");
+    },
+    tick: function () {
+      this.steps++;
+      if (this.steps > this.maxSteps) {
+        this.fail("البرنامج مش بيخلص", "اتأكد إن شرط الحلقة بيتغير جواها، أو استخدم break.");
+      }
+    },
+    repeatCount: function (value) {
+      if (typeof value !== "number") this.fail("«repeat» محتاجة رقم", "مثال: repeat 3");
+      return Math.floor(value);
+    },
+    format: format,
+    truthy: truthy,
+    print: function (value) {
+      var text = format(value);
+      if (typeof window !== "undefined" && window.__satrPage && window.__satrPage.printLine) {
+        window.__satrPage.printLine(text);
+        return;
+      }
+      console.log(text);
+    },
+    add: function (a, b) {
+      if (typeof a === "string" || typeof b === "string") return format(a) + format(b);
+      if (typeof a === "number" && typeof b === "number") return a + b;
+      if (Array.isArray(a) && Array.isArray(b)) return a.concat(b);
+      this.fail("مش بنقدر نجمع " + typeName(a) + " مع " + typeName(b), "الجمع بيشتغل على رقمين أو نصين.");
+    },
+    sub: function (a, b) { return this.math2("-", a, b); },
+    math2: function (op, a, b) {
+      if (typeof a !== "number" || typeof b !== "number") {
+        this.fail("الحساب محتاج أرقام، لقيت " + typeName(a) + " و" + typeName(b), "اتأكد إن القيمتين أرقام.");
+      }
+      if (op === "-") return a - b;
+      if (op === "*") return a * b;
+      if (op === "/") {
+        if (b === 0) this.fail("مش بنقسم على صفر", "شوف القيمة اللي على يمين علامة القسمة.");
+        return a / b;
+      }
+      if (op === "%") {
+        if (b === 0) this.fail("مش بنقسم على صفر", "شوف القيمة اللي على يمين علامة الباقي.");
+        return a % b;
+      }
+      return a;
+    },
+    mul: function (a, b) { return this.math2("*", a, b); },
+    div: function (a, b) { return this.math2("/", a, b); },
+    mod: function (a, b) { return this.math2("%", a, b); },
+    neg: function (value) {
+      if (typeof value !== "number") this.fail("السالب محتاج رقم، لقيت " + typeName(value), "شوف القيمة اللي بعد علامة -.");
+      return -value;
+    },
+    eq: function (a, b) {
+      if (typeof a === "number" && typeof b === "number") return a === b;
+      if (typeof a === "boolean" || typeof b === "boolean") return truthy(a) === truthy(b);
+      return format(a) === format(b);
+    },
+    ne: function (a, b) { return !this.eq(a, b); },
+    compare: function (op, a, b) {
+      var sameKind = (typeof a === "number" && typeof b === "number") || (typeof a === "string" && typeof b === "string");
+      if (!sameKind) {
+        this.fail("مقارنة مش مظبوطة: " + typeName(a) + " مع " + typeName(b) + " بـ " + op, "قارن رقمين برقمين، أو نصين بنصين.");
+      }
+      if (op === ">") return a > b;
+      if (op === "<") return a < b;
+      if (op === ">=") return a >= b;
+      return a <= b;
+    },
+    gt: function (a, b) { return this.compare(">", a, b); },
+    lt: function (a, b) { return this.compare("<", a, b); },
+    ge: function (a, b) { return this.compare(">=", a, b); },
+    le: function (a, b) { return this.compare("<=", a, b); },
+    and: function (a, b) { return truthy(a) ? truthy(b) : false; },
+    or: function (a, b) { return truthy(a) ? true : truthy(b); },
+    not: function (a) { return !truthy(a); },
+    index: function (target, index) {
+      if (typeof index !== "number") this.fail("الفهرس لازم يكون رقم", "مثال: items[0] هو أول عنصر.");
+      var list = typeof target === "string" ? Array.from(target) : target;
+      if (!Array.isArray(list)) this.fail("مش بنقدر ناخد عنصر من " + typeName(target), "الفهرسة بتشتغل على القوائم والنصوص بس.");
+      if (index < 0 || index >= list.length) {
+        this.fail("مفيش عنصر رقم " + index + " (الطول " + list.length + ")", "العد بيبدأ من 0.");
+      }
+      return list[index];
+    },
+    ask: function (question) { return readLine(format(question)); },
+    number: function (value) {
+      var text = format(value).trim()
+        .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+        .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+        .replace(/\u066B/g, '.')
+        .replace(/[\u066C\u060C]/g, '');
+      var parsed = Number(text);
+      if (text === "" || isNaN(parsed) || !/^-?\d+(\.\d+)?$/.test(text)) {
+        this.fail("مش عارف أحوّل «" + format(value) + "» لرقم", "اكتب رقم زي 12 أو 12.5 من غير أي حروف أو نقط زيادة.");
+      }
+      return parsed;
+    },
+    text: function (value) { return format(value); },
+    length: function (value) {
+      if (typeof value === "string") return value.length;
+      if (Array.isArray(value)) return value.length;
+      this.fail("«length» بتشتغل على نص أو قائمة، مش على " + typeName(value), "مثال: length(\"أهلاً\")");
+    },
+    round: function (value) {
+      if (typeof value !== "number") this.fail("«round» محتاجة رقم، لقيت " + typeName(value), "ابعت رقم.");
+      return Math.round(value);
+    },
+    abs: function (value) {
+      if (typeof value !== "number") this.fail("«abs» محتاجة رقم، لقيت " + typeName(value), "ابعت رقم.");
+      return Math.abs(value);
+    },
+    sqrt: function (value) {
+      if (typeof value !== "number") this.fail("«sqrt» محتاجة رقم، لقيت " + typeName(value), "ابعت رقم.");
+      return Math.sqrt(value);
+    },
+    max: function (a, b) {
+      if (typeof a !== "number" || typeof b !== "number") this.fail("«max» محتاجة رقمين", "مثال: max(1, 2)");
+      return Math.max(a, b);
+    },
+    min: function (a, b) {
+      if (typeof a !== "number" || typeof b !== "number") this.fail("«min» محتاجة رقمين", "مثال: min(1, 2)");
+      return Math.min(a, b);
+    },
+    random: function (a, b) {
+      if (typeof a !== "number" || typeof b !== "number") this.fail("«random» محتاجة رقمين", "مثال: random(1, 10)");
+      var low = Math.ceil(a);
+      var high = Math.floor(b);
+      if (high < low) this.fail("«random» محتاجة الرقم الأول أصغر من التاني", "مثال: random(1, 10)");
+      return low + Math.floor(Math.random() * (high - low + 1));
+    },
+    findElement: function (label) {
+      if (typeof document === "undefined") return null;
+      var all = document.querySelectorAll("[data-satr]");
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].getAttribute("data-satr") === label) return all[i];
+      }
+      return null;
+    },
+    onClick: function (label, handler) {
+      if (typeof document === "undefined") return;
+      var element = this.findElement(label);
+      if (element) element.addEventListener("click", handler);
+    },
+    setText: function (label, value) {
+      if (typeof document === "undefined") return;
+      var element = this.findElement(label);
+      if (element) element.textContent = value;
+    },
+    go: function (url) {
+      if (typeof window !== "undefined") window.location.href = String(url);
+    },
+    onSend: function (label, handler) {
+      if (typeof window !== "undefined" && window.__satrOnSend) window.__satrOnSend(String(label), handler);
+    },
+    setVisible: function (label, flag) {
+      if (typeof window !== "undefined" && window.__satrPage && window.__satrPage.setVisible) {
+        window.__satrPage.setVisible(String(label), !!flag);
+      }
+    },
+    field: function (name) {
+      if (typeof window !== "undefined" && window.__satrPage) return window.__satrPage.field(String(name));
+      return "";
+    },
+    addRow: function (list) {
+      if (typeof window !== "undefined" && window.__satrPage) window.__satrPage.addRow(String(list));
+    },
+    report: function (error) {
+      var message;
+      var hint;
+      var line;
+      var text;
+      if (error && error.satrMessage) {
+        message = error.satrMessage;
+        hint = error.satrHint;
+        line = error.satrLine;
+        text = error.satrText;
+      } else if (error && error.name === "ReferenceError") {
+        var name = String(error.message).split(" is not defined")[0];
+        message = "المتغير «" + name + "» مش موجود";
+        hint = "اعمله الأول: let " + name + " = ...";
+        line = this.line;
+        text = SRC[this.line - 1] || "";
+      } else {
+        message = (error && error.message) || String(error);
+        hint = "";
+        line = this.line;
+        text = SRC[this.line - 1] || "";
+      }
+      var out = "\nخطأ وقت التشغيل في السطر " + line + "\n";
+      if (text) out += "  " + text + "\n";
+      out += "  " + message + "\n";
+      if (hint) out += "  تلميح: " + hint + "\n";
+      if (IS_NODE) {
+        console.error(out);
+        process.exitCode = 1;
+      } else if (typeof console !== "undefined") {
+        console.error(out);
+      }
+    },
+  };
+
+  return api;
+})();
+
+__satr.setSource(__SRC);
+
+function __main() {
+  __satr.line = 18;
+  __satr.onSend("أضف المهمة", function () {
+    __satr.line = 19;
+    __satr.addRow("tasks");
+  });
+}
+
+try {
+  __main();
+} catch (error) {
+  __satr.report(error);
+}
+
+</script>
+</body>
+</html>

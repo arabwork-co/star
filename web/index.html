@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Star — كمبايلر عربي شغال في المتصفح</title>
+  <meta name="description" content="Star: لغة برمجة صغيرة كلماتها إنجليزي وسهلة زي HTML. اكتب، اضغط Compile، شوف الناتج، ونزّل الكود أو صفحة المحل كاملة — كله في المتصفح." />
+  <meta name="theme-color" content="#f7f4ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css?v=10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4470c'/%3E%3Ctext x='32' y='47' font-size='40' font-family='Tahoma' fill='white' text-anchor='middle'%3E%E2%98%85%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">★</div>
+        <div>
+          <div class="brand-name">Star</div>
+          <div class="brand-sub">لغة برمجة صغيرة تقراها زي الكلام</div>
+        </div>
+      </div>
+      <div class="top-links">
+        <span class="chip">v0.3</span>
+        <a class="chip" href="./docs/">الوثائق</a>
+        <a class="chip" href="./repl/">التيرمنال</a>
+        <a class="chip" href="#how">إزاي تشتغل</a>
+        <a class="chip" href="#guide">الكلمات</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>اكتب أمر… والكمبايلر يشتغل <span>قدامك</span></h1>
+      <p>لغة واحدة بدل HTML وCSS وJS: تكتب الصفحة أمر لكل عنصر، والستايل جنب العنصر في نفس الأمر، والحركة أمر عادي. تضغط Compile وتشوف الصفحة شغالة والملف الواحد اللي هترفعه — كله في المتصفح، من غير تثبيت.</p>
+      <p class="hero-cta"><a class="chip chip-app" href="./masarify/">شوف تطبيق «مصاريفي» مبني بـ Star — فورم وقائمة محفوظة</a></p>
+    </section>
+
+    <div class="examples" id="examples" aria-label="أمثلة جاهزة"></div>
+
+    <div class="mobile-tabs" role="tablist">
+      <button type="button" data-pane="editor" class="active">الكود</button>
+      <button type="button" data-pane="viewer">الناتج</button>
+    </div>
+
+    <section class="workspace">
+      <div class="pane" data-pane="editor">
+        <div class="pane-head">
+          <div class="pane-title"><span class="dot"></span> program.satr</div>
+          <div class="pane-actions">
+            <span class="hint-key">Ctrl + ↵</span>
+            <a class="ghost-btn" id="open-repl" href="./repl/">في التيرمنال</a>
+            <button class="run-btn" id="compile" type="button">Compile ▶</button>
+          </div>
+        </div>
+        <div class="editor">
+          <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+          <textarea id="code" class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر كود Star"></textarea>
+        </div>
+        <div class="status">
+          <span class="badge idle" id="badge">جاهز</span>
+          <span id="status-text">اضغط Compile تشوف الناتج.</span>
+        </div>
+        <div class="errors" id="errors" hidden></div>
+      </div>
+
+      <div class="pane" data-pane="viewer">
+        <div class="pane-head">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="output">الكونسول</button>
+            <button type="button" class="tab" data-tab="js">JavaScript</button>
+            <button type="button" class="tab" data-tab="files">الملفات</button>
+          </div>
+          <div class="pane-actions"><span class="hint-key" id="viewer-note">جاهز</span></div>
+        </div>
+
+        <div class="viewer">
+          <div class="panel" data-panel="output">
+            <div class="panel-bar">
+              <span id="run-state">لسه مفيش تشغيل</span>
+              <div class="bar-actions">
+                <button class="ghost-btn" id="rerun" type="button">شغّل تاني</button>
+                <button class="ghost-btn" id="stop" type="button" hidden>وقّف</button>
+              </div>
+            </div>
+            <div class="output" id="output"></div>
+            <iframe id="run-frame" class="run-frame" sandbox="allow-scripts allow-modals allow-forms" title="ناتج البرنامج"></iframe>
+          </div>
+
+          <div class="panel" data-panel="js" hidden>
+            <div class="panel-bar">
+              <span id="js-note">الكود المترجم</span>
+              <div class="bar-actions">
+                <button class="ghost-btn" id="copy-js" type="button">انسخ</button>
+                <button class="ghost-btn" id="download-js" type="button">نزّل .js</button>
+              </div>
+            </div>
+            <pre class="code-view"><code id="js-code"></code></pre>
+          </div>
+
+          <div class="panel" data-panel="files" hidden>
+            <div class="panel-bar">
+              <div class="file-tabs" id="file-tabs"></div>
+              <div class="bar-actions">
+                <button class="ghost-btn" id="preview-toggle" type="button" hidden>معاينة</button>
+                <button class="ghost-btn" id="download-zip" type="button">نزّل الموقع (zip)</button>
+              </div>
+            </div>
+            <pre class="code-view" id="file-code-wrap"><code id="file-code"></code></pre>
+            <iframe id="file-preview" class="file-preview" sandbox="allow-scripts allow-modals allow-forms" title="معاينة صفحة المحل" hidden></iframe>
+            <div class="empty-note" id="files-empty" hidden>
+              الملف ده مش ملف محل. ضيف بلوك <code>store "اسم المحل"</code> في الأول عشان تطلع صفحة محل كاملة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <h2>إزاي تشتغل</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <span>1</span>
+          <h3>اكتب</h3>
+          <p>صفحة كاملة بـ <code>page</code> (عناصر وستايل وحركة في ملف واحد)، أو برنامج بـ <code>let</code> و<code>print</code>، أو ملف محل بـ <code>store</code>.</p>
+        </div>
+        <div class="how-card">
+          <span>2</span>
+          <h3>Compile</h3>
+          <p>دوس Compile (أو Ctrl + Enter). الكمبايلر بيشتغل جوه المتصفح، ولو فيه غلط بيقولك مكانه وإيه اللي تصلحه.</p>
+        </div>
+        <div class="how-card">
+          <span>3</span>
+          <h3>نزّل</h3>
+          <p>نزّل <code>index.html</code> الواحد للصفحة (ارفعه زي ما هو)، أو الكود المترجم <code>.js</code>، أو صفحة المحل كاملة <code>.zip</code>. الفورم والقوايم المحفوظة شغالة في نفس الملف.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="guide">
+      <h2>الكلمات كلها</h2>
+      <p class="lead">كل كلمة في اللغة ومعاها مثال صغير. القاعدة: أمر واحد في كل مرة، وأي بلوك بيتكتب تحته أوامر متزوّغة.</p>
+      <div class="cards" id="guide-cards"></div>
+      <div class="ops">
+        <b>العمليات:</b> + (جمع أو لصق نصوص) · - · * · / · % &nbsp;|&nbsp;
+        <b>المقارنة:</b> == · != · &gt; · &lt; · &gt;= · &lt;= &nbsp;|&nbsp;
+        <b>المنطق:</b> and · or · not &nbsp;|&nbsp;
+        <b>القيم:</b> 5 · 3.5 · "نص" · true · false · [1, 2, 3] · list[0]<br />
+        <b>دوال جاهزة:</b> ask · number · text · length · round · abs · sqrt · max · min · random
+      </div>
+    </section>
+
+    <footer>
+      <span>Star · v0.3 · اتعمل في Arab Work</span>
+      <span class="footer-links">
+        <a href="./masarify/">تطبيق مصاريفي</a>
+        <span>·</span>
+        <a href="./demo/">محل مبني بالكمبايلر</a>
+        <span>·</span>
+        <a href="./repl/">التيرمنال (اكتب أمر وشوف الناتج)</a>
+        <span>·</span>
+        <a href="./cli.html">نسخة الطرفية (CLI)</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module" src="./assets/app.js?v=10"></script>
+</body>
+</html>

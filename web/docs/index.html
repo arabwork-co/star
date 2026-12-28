@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وثائق Star — كل كلمة في اللغة</title>
+<meta name="description" content="مرجع كامل للغة Star: 74 كلمة وعنصر وخاصية، كل واحدة بصيغة وجملة شرح ومثال شغال بزرار «جرّبه».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4470c'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Tahoma' fill='white' text-anchor='middle'%3E%D8%B3%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f7f4ee;--surface:#fffdf8;--ink:#241c16;--muted:#6b5b4b;--line:#e6dfd2;--accent:#b4470c;--green:#1f3d2b;--code:#241c16}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;line-height:1.8}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;background:rgba(247,244,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:20px}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.top-links{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.chip.primary{background:var(--green);border-color:var(--green);color:#fff}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:22px}
+.side{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.side>summary{display:none;cursor:pointer;font-weight:800;font-size:15px;color:var(--green);padding:2px 4px}
+.side>summary::marker{color:var(--accent)}
+code{overflow-wrap:anywhere}
+.what code,.entry h3 code,.nav-group li a{overflow-wrap:anywhere}
+.search{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.nav-group{margin:10px 0 16px}
+.nav-title{font-weight:800;font-size:14px;color:var(--green)}
+.nav-group ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-group li a{display:block;padding:3px 8px;border-radius:8px;font-size:13.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate;text-align:right}
+.nav-group li a:hover{background:#f2ece1;color:var(--ink);text-decoration:none}
+main{min-width:0}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:20px}
+.intro h1{margin:0 0 6px;font-size:26px}
+.intro p{margin:6px 0;color:var(--muted);font-size:14.5px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:#f2ece1;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.group{margin-bottom:34px}
+.group>h2{font-size:22px;margin:6px 0 4px}
+.group>.blurb{margin:0 0 14px;color:var(--muted);font-size:14px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.entry h3{margin:0 0 4px;font-size:17px}
+.entry h3 code{background:#f2ece1;border-radius:8px;padding:2px 9px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.what{margin:0 0 10px;font-size:14.5px;color:#3d3128}
+.syntax{background:#f2ece1;border-radius:10px;padding:8px 12px;margin-bottom:8px;overflow:auto}
+.syntax code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;white-space:pre;color:#5a2e1e}
+pre.example{background:var(--code);color:#f6f2ea;border-radius:12px;padding:12px 14px;overflow:auto;margin:0 0 10px}
+pre.example code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.75;white-space:pre}
+.try{display:inline-block;background:var(--green);color:#fff;border-radius:10px;padding:7px 16px;font-size:13.5px;font-weight:800}
+.try:hover{background:#2a523a;text-decoration:none}
+.hidden{display:none !important}
+.empty-note{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
+body.filtering .empty-note.show{display:block}
+footer{max-width:1240px;margin:0 auto;padding:10px 22px 40px;color:var(--muted);font-size:13px}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}
+  .side{position:static;max-height:none;order:1;padding:10px 14px}
+  .side>summary{display:block;list-style:none}
+  .side>summary::-webkit-details-marker{display:none}
+  .side>summary::before{content:"▾ ";color:var(--accent)}
+  .side:not([open])>summary::before{content:"▸ "}
+  .side:not([open]){padding:6px 14px}
+  main{order:2;min-width:0}
+  header.top{padding:10px 14px;flex-wrap:wrap;gap:8px}
+  .top-links{gap:6px}
+  .chip{padding:5px 10px;font-size:12px}
+  .intro{padding:16px 16px}
+  .intro h1{font-size:22px}
+  .entry{padding:13px 14px}
+  pre.example code,.syntax code{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media (max-width:560px){
+  .layout{padding:10px}
+  .brand small{display:none}
+  .intro h1{font-size:20px}
+  .entry h3{font-size:16px}
+  .group>h2{font-size:19px}
+  footer{padding:10px 12px 30px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">★</div><div>Star<small>الوثائق الرسمية</small></div></div>
+  <div class="top-links">
+    <a class="chip" href="../">الجرّب في المتصفح</a>
+    <a class="chip" href="../repl/">التيرمنال</a>
+    <a class="chip" href="../#guide">الكلمات باختصار</a>
+    <a class="chip primary" href="../masarify/">تطبيق جاهز</a>
+  </div>
+</header>
+<div class="layout">
+  <details class="side" id="side" open>
+    <summary>الفهرس والبحث</summary>
+    <input class="search" id="search" type="search" placeholder="دوّر على كلمة… (list، fom، set)" aria-label="بحث في الوثائق">
+    <nav><div class="nav-group">
+  <a class="nav-title" href="#basics">الأساسيات</a>
+  <ul><li><a href="#let" data-nav="let">let</a></li><li><a href="#print" data-nav="print">print</a></li><li><a href="#if" data-nav="if">if</a></li><li><a href="#else-if" data-nav="else-if">else if</a></li><li><a href="#else" data-nav="else">else</a></li><li><a href="#repeat" data-nav="repeat">repeat</a></li><li><a href="#while" data-nav="while">while</a></li><li><a href="#break" data-nav="break">break</a></li><li><a href="#function" data-nav="function">function</a></li><li><a href="#return" data-nav="return">return</a></li><li><a href="#comment" data-nav="comment">#</a></li><li><a href="#operators" data-nav="operators">+ - * / %</a></li><li><a href="#list-literal" data-nav="list-literal">[ ]</a></li><li><a href="#ask" data-nav="ask">ask</a></li><li><a href="#number" data-nav="number">number</a></li><li><a href="#text-fn" data-nav="text-fn">text</a></li><li><a href="#length" data-nav="length">length</a></li><li><a href="#round" data-nav="round">round</a></li><li><a href="#abs" data-nav="abs">abs</a></li><li><a href="#sqrt" data-nav="sqrt">sqrt</a></li><li><a href="#max-min" data-nav="max-min">max / min</a></li><li><a href="#random" data-nav="random">random</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#page">الصفحة والعناصر</a>
+  <ul><li><a href="#page" data-nav="page">page</a></li><li><a href="#header" data-nav="header">header</a></li><li><a href="#section" data-nav="section">section</a></li><li><a href="#row" data-nav="row">row</a></li><li><a href="#column" data-nav="column">column</a></li><li><a href="#title" data-nav="title">title</a></li><li><a href="#text" data-nav="text">text</a></li><li><a href="#button" data-nav="button">button</a></li><li><a href="#card" data-nav="card">card</a></li><li><a href="#image" data-nav="image">image</a></li><li><a href="#link" data-nav="link">link</a></li><li><a href="#divider" data-nav="divider">divider</a></li><li><a href="#spacer" data-nav="spacer">spacer</a></li><li><a href="#item" data-nav="item">item</a></li><li><a href="#output" data-nav="output">output</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#style">الستايل</a>
+  <ul><li><a href="#style-size" data-nav="style-size">size</a></li><li><a href="#style-color" data-nav="style-color">color</a></li><li><a href="#style-background" data-nav="style-background">background</a></li><li><a href="#style-weight" data-nav="style-weight">weight</a></li><li><a href="#style-align" data-nav="style-align">align</a></li><li><a href="#style-padding" data-nav="style-padding">padding</a></li><li><a href="#style-radius" data-nav="style-radius">radius</a></li><li><a href="#style-width" data-nav="style-width">width</a></li><li><a href="#style-border" data-nav="style-border">border</a></li><li><a href="#style-shadow" data-nav="style-shadow">shadow</a></li><li><a href="#style-font" data-nav="style-font">font</a></li><li><a href="#style-direction" data-nav="style-direction">direction</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#events">الأحداث والحركة</a>
+  <ul><li><a href="#on-click" data-nav="on-click">on click</a></li><li><a href="#on-send" data-nav="on-send">on send</a></li><li><a href="#set" data-nav="set">set</a></li><li><a href="#show" data-nav="show">show</a></li><li><a href="#hide" data-nav="hide">hide</a></li><li><a href="#go" data-nav="go">go</a></li><li><a href="#query" data-nav="query">query</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#forms">الفورم</a>
+  <ul><li><a href="#form" data-nav="form">form</a></li><li><a href="#input" data-nav="input">input</a></li><li><a href="#select" data-nav="select">select</a></li><li><a href="#option" data-nav="option">option</a></li><li><a href="#send" data-nav="send">send</a></li><li><a href="#field" data-nav="field">field</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#data">القوايم والبيانات</a>
+  <ul><li><a href="#list" data-nav="list">list</a></li><li><a href="#add-to" data-nav="add-to">add to</a></li><li><a href="#clear" data-nav="clear">clear</a></li><li><a href="#total" data-nav="total">total</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#app">التثبيت والتطبيق</a>
+  <ul><li><a href="#install" data-nav="install">install</a></li></ul>
+</div>
+<div class="nav-group">
+  <a class="nav-title" href="#store">ملف المحل</a>
+  <ul><li><a href="#store" data-nav="store">store</a></li><li><a href="#store-phone" data-nav="store-phone">phone</a></li><li><a href="#store-whatsapp" data-nav="store-whatsapp">whatsapp</a></li><li><a href="#store-address" data-nav="store-address">address</a></li><li><a href="#store-currency" data-nav="store-currency">currency</a></li><li><a href="#store-section" data-nav="store-section">section (محل)</a></li><li><a href="#store-item" data-nav="store-item">item (محل)</a></li></ul>
+</div></nav>
+  </details>
+  <main>
+    <div class="intro">
+      <h1>كل كلمة في Star</h1>
+      <p>الصفحة دي مرجع اللغة كامل: كل أمر وكل عنصر وكل خاصية، كل واحد بصيغة وجملة شرح ومثال شغال.</p>
+      <p>كل مثال جنبه زرار «جرّبه» بيفتحه في الكمبايلر على طول، من غير ما تنسخ حاجة.</p>
+      <div class="stats"><span class="stat">74 مدخل</span><span class="stat">8 أقسام</span><span class="stat">اللغة كلها في المتصفح</span></div>
+    </div>
+    <div class="empty-note" id="empty-note">مفيش حاجة بالاسم ده — جرّب كلمة تانية.</div>
+    <section class="group" id="basics" data-group="basics">
+  <h2>الأساسيات</h2>
+  <p class="blurb">متغيرات، طباعة، شروط، حلقات، دوال، وأرقام جاهزة — الكود العادي اللي بيشتغل في الترمينال وفي الصفحة.</p>
+  <article class="entry" id="let" data-entry="let">
+  <h3><code>let</code></h3>
+  <p class="what">بيعمل متغير ويحط فيه قيمة، وتقدر تغيّر القيمة بعد كده بأمر عادي زي price = 200.</p>
+  <div class="syntax"><code dir="ltr">let price = 175</code></div>
+  <pre class="example" dir="ltr"><code>let price = 175
+let qty = 2
+print price * qty</code></pre>
+  <a class="try" href="../?code=bGV0IHByaWNlID0gMTc1CmxldCBxdHkgPSAyCnByaW50IHByaWNlICogcXR5" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="print" data-entry="print">
+  <h3><code>print</code></h3>
+  <p class="what">بيطبع قيمة: في الترمينال على الشاشة، وجوه الصفحة في عنصر output.</p>
+  <div class="syntax"><code dir="ltr">print &quot;المجموع &quot; + total</code></div>
+  <pre class="example" dir="ltr"><code>let name = &quot;محمد&quot;
+print &quot;أهلاً &quot; + name
+print 2 + 3</code></pre>
+  <a class="try" href="../?code=bGV0IG5hbWUgPSAi2YXYrdmF2K8iCnByaW50ICLYo9mH2YTYp9mLICIgKyBuYW1lCnByaW50IDIgKyAz" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="if" data-entry="if">
+  <h3><code>if</code></h3>
+  <p class="what">بينفّذ السطور اللي تحته (متزوّغة) لو الشرط صح، ويسيبها لو غلط.</p>
+  <div class="syntax"><code dir="ltr">if price &gt; 100</code></div>
+  <pre class="example" dir="ltr"><code>let bill = 250
+if bill &gt; 200
+  print &quot;فاتورة كبيرة&quot;
+print &quot;خلصنا&quot;</code></pre>
+  <a class="try" href="../?code=bGV0IGJpbGwgPSAyNTAKaWYgYmlsbCA-IDIwMAogIHByaW50ICLZgdin2KrZiNix2Kkg2YPYqNmK2LHYqSIKcHJpbnQgItiu2YTYtdmG2Kci" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="else-if" data-entry="else-if">
+  <h3><code>else if</code></h3>
+  <p class="what">شرط تاني بيتجرب لو اللي قبله فشل، وينفع تكرره كذا مرة.</p>
+  <div class="syntax"><code dir="ltr">else if price &gt; 50</code></div>
+  <pre class="example" dir="ltr"><code>let score = 75
+if score &gt;= 90
+  print &quot;ممتاز&quot;
+else if score &gt;= 70
+  print &quot;كويس&quot;
+else
+  print &quot;محتاج تحسين&quot;</code></pre>
+  <a class="try" href="../?code=bGV0IHNjb3JlID0gNzUKaWYgc2NvcmUgPj0gOTAKICBwcmludCAi2YXZhdiq2KfYsiIKZWxzZSBpZiBzY29yZSA-PSA3MAogIHByaW50ICLZg9mI2YrYsyIKZWxzZQogIHByaW50ICLZhdit2KrYp9isINiq2K3Ys9mK2YYi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="else" data-entry="else">
+  <h3><code>else</code></h3>
+  <p class="what">السطور اللي بتتنفذ لو كل الشروط اللي فوق فشلت.</p>
+  <div class="syntax"><code dir="ltr">else</code></div>
+  <pre class="example" dir="ltr"><code>let age = 15
+if age &gt;= 18
+  print &quot;كبير&quot;
+else
+  print &quot;لسه صغير&quot;</code></pre>
+  <a class="try" href="../?code=bGV0IGFnZSA9IDE1CmlmIGFnZSA-PSAxOAogIHByaW50ICLZg9io2YrYsSIKZWxzZQogIHByaW50ICLZhNiz2Ycg2LXYutmK2LEi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="repeat" data-entry="repeat">
+  <h3><code>repeat</code></h3>
+  <p class="what">بيكرر السطور اللي تحته عدد مرات محدد.</p>
+  <div class="syntax"><code dir="ltr">repeat 3</code></div>
+  <pre class="example" dir="ltr"><code>repeat 3
+  print &quot;أهلاً&quot;</code></pre>
+  <a class="try" href="../?code=cmVwZWF0IDMKICBwcmludCAi2KPZh9mE2KfZiyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="while" data-entry="while">
+  <h3><code>while</code></h3>
+  <p class="what">بيكرر السطور اللي تحته طول ما الشرط صح.</p>
+  <div class="syntax"><code dir="ltr">while total &lt; 100</code></div>
+  <pre class="example" dir="ltr"><code>let n = 1
+while n &lt;= 5
+  print n
+  n = n + 1</code></pre>
+  <a class="try" href="../?code=bGV0IG4gPSAxCndoaWxlIG4gPD0gNQogIHByaW50IG4KICBuID0gbiArIDE" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="break" data-entry="break">
+  <h3><code>break</code></h3>
+  <p class="what">بيخرج من الحلقة على طول ويكمّل اللي بعدها.</p>
+  <div class="syntax"><code dir="ltr">break</code></div>
+  <pre class="example" dir="ltr"><code>let n = 1
+while true
+  print n
+  if n == 3
+    break
+  n = n + 1</code></pre>
+  <a class="try" href="../?code=bGV0IG4gPSAxCndoaWxlIHRydWUKICBwcmludCBuCiAgaWYgbiA9PSAzCiAgICBicmVhawogIG4gPSBuICsgMQ" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="function" data-entry="function">
+  <h3><code>function</code></h3>
+  <p class="what">بيعمل دالة بتاخد قيم بين قوسين وترجّع قيمة بأمر return، وتناديها بالاسم.</p>
+  <div class="syntax"><code dir="ltr">function tax(amount)</code></div>
+  <pre class="example" dir="ltr"><code>function tax(amount)
+  return round(amount * 0.14)
+
+print tax(250)</code></pre>
+  <a class="try" href="../?code=ZnVuY3Rpb24gdGF4KGFtb3VudCkKICByZXR1cm4gcm91bmQoYW1vdW50ICogMC4xNCkKCnByaW50IHRheCgyNTAp" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="return" data-entry="return">
+  <h3><code>return</code></h3>
+  <p class="what">بيرجّع قيمة من الدالة ويكمّل من مكان النداء.</p>
+  <div class="syntax"><code dir="ltr">return amount * 2</code></div>
+  <pre class="example" dir="ltr"><code>function double(n)
+  return n * 2
+
+print double(21)</code></pre>
+  <a class="try" href="../?code=ZnVuY3Rpb24gZG91YmxlKG4pCiAgcmV0dXJuIG4gKiAyCgpwcmludCBkb3VibGUoMjEp" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="comment" data-entry="comment">
+  <h3><code>#</code></h3>
+  <p class="what">أي أمر يبدأ بـ # الكمبايلر بيتجاهله، ومفيد تشرح بيه الكود.</p>
+  <div class="syntax"><code dir="ltr"># ده تعليق</code></div>
+  <pre class="example" dir="ltr"><code># سعر الفطير
+let price = 175
+print price</code></pre>
+  <a class="try" href="../?code=IyDYs9i52LEg2KfZhNmB2LfZitixCmxldCBwcmljZSA9IDE3NQpwcmludCBwcmljZQ" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="operators" data-entry="operators">
+  <h3><code>+ - * / %</code></h3>
+  <p class="what">العمليات الحسابية، والمقارنة بـ == و!= و&gt; و&lt; و&gt;= و&lt;=، والربط بـ and وor وnot.</p>
+  <div class="syntax"><code dir="ltr">let total = price * qty + 5</code></div>
+  <pre class="example" dir="ltr"><code>let a = 10
+let b = 3
+print a + b
+print a % b
+print a &gt; b and b &gt; 0
+print not (a == b)</code></pre>
+  <a class="try" href="../?code=bGV0IGEgPSAxMApsZXQgYiA9IDMKcHJpbnQgYSArIGIKcHJpbnQgYSAlIGIKcHJpbnQgYSA-IGIgYW5kIGIgPiAwCnByaW50IG5vdCAoYSA9PSBiKQ" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="list-literal" data-entry="list-literal">
+  <h3><code>[ ]</code></h3>
+  <p class="what">قايمة قيم، وتوصل لأي واحد منها برقمه items[0]، وعددهم بـ length(items).</p>
+  <div class="syntax"><code dir="ltr">let items = [&quot;أ&quot;, &quot;ب&quot;, &quot;ج&quot;]</code></div>
+  <pre class="example" dir="ltr"><code>let items = [&quot;قهوة&quot;, &quot;شاي&quot;, &quot;عصير&quot;]
+print items[0]
+print length(items)
+let i = 0
+while i &lt; length(items)
+  print items[i]
+  i = i + 1</code></pre>
+  <a class="try" href="../?code=bGV0IGl0ZW1zID0gWyLZgtmH2YjYqSIsICLYtNin2YoiLCAi2LnYtdmK2LEiXQpwcmludCBpdGVtc1swXQpwcmludCBsZW5ndGgoaXRlbXMpCmxldCBpID0gMAp3aGlsZSBpIDwgbGVuZ3RoKGl0ZW1zKQogIHByaW50IGl0ZW1zW2ldCiAgaSA9IGkgKyAx" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="ask" data-entry="ask">
+  <h3><code>ask</code></h3>
+  <p class="what">بيسأل المستخدم ويستنى إجابته، وبيرجّع الإجابة كنص.</p>
+  <div class="syntax"><code dir="ltr">let name = ask(&quot;اسمك إيه؟&quot;)</code></div>
+  <pre class="example" dir="ltr"><code>let name = ask(&quot;اسمك إيه؟ &quot;)
+print &quot;أهلاً &quot; + name</code></pre>
+  <a class="try" href="../?code=bGV0IG5hbWUgPSBhc2soItin2LPZhdmDINil2YrZh9ifICIpCnByaW50ICLYo9mH2YTYp9mLICIgKyBuYW1l" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="number" data-entry="number">
+  <h3><code>number</code></h3>
+  <p class="what">بيحوّل نص لرقم، وبيقبل الأرقام العربية (٤٢) — ولو مش رقم بيقولك بخطأ واضح.</p>
+  <div class="syntax"><code dir="ltr">number(&quot;12.5&quot;)</code></div>
+  <pre class="example" dir="ltr"><code>let a = number(&quot;12.5&quot;)
+let b = number(&quot;٤٢&quot;)
+print a + b</code></pre>
+  <a class="try" href="../?code=bGV0IGEgPSBudW1iZXIoIjEyLjUiKQpsZXQgYiA9IG51bWJlcigi2aTZoiIpCnByaW50IGEgKyBi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="text-fn" data-entry="text-fn">
+  <h3><code>text</code></h3>
+  <p class="what">بيحوّل أي قيمة لنص عشان تلزقها في كلام.</p>
+  <div class="syntax"><code dir="ltr">text(175)</code></div>
+  <pre class="example" dir="ltr"><code>let price = 175
+print &quot;السعر: &quot; + text(price) + &quot; جنيه&quot;</code></pre>
+  <a class="try" href="../?code=bGV0IHByaWNlID0gMTc1CnByaW50ICLYp9mE2LPYudixOiAiICsgdGV4dChwcmljZSkgKyAiINis2YbZitmHIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="length" data-entry="length">
+  <h3><code>length</code></h3>
+  <p class="what">بيرجّع عدد حروف النص أو عدد عناصر القايمة.</p>
+  <div class="syntax"><code dir="ltr">length(&quot;مرحبا&quot;)</code></div>
+  <pre class="example" dir="ltr"><code>print length(&quot;مرحبا&quot;)
+print length([1, 2, 3])</code></pre>
+  <a class="try" href="../?code=cHJpbnQgbGVuZ3RoKCLZhdix2K3YqNinIikKcHJpbnQgbGVuZ3RoKFsxLCAyLCAzXSk" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="round" data-entry="round">
+  <h3><code>round</code></h3>
+  <p class="what">بيقرّب الرقم لأقرب عدد صحيح.</p>
+  <div class="syntax"><code dir="ltr">round(12.6)</code></div>
+  <pre class="example" dir="ltr"><code>print round(12.4)
+print round(12.6)</code></pre>
+  <a class="try" href="../?code=cHJpbnQgcm91bmQoMTIuNCkKcHJpbnQgcm91bmQoMTIuNik" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="abs" data-entry="abs">
+  <h3><code>abs</code></h3>
+  <p class="what">بيرجّع الرقم من غير إشارة سالبة.</p>
+  <div class="syntax"><code dir="ltr">abs(-5)</code></div>
+  <pre class="example" dir="ltr"><code>print abs(-5)
+print abs(3)</code></pre>
+  <a class="try" href="../?code=cHJpbnQgYWJzKC01KQpwcmludCBhYnMoMyk" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="sqrt" data-entry="sqrt">
+  <h3><code>sqrt</code></h3>
+  <p class="what">بيرجّع الجزر التربيعي للرقم.</p>
+  <div class="syntax"><code dir="ltr">sqrt(81)</code></div>
+  <pre class="example" dir="ltr"><code>print sqrt(81)</code></pre>
+  <a class="try" href="../?code=cHJpbnQgc3FydCg4MSk" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="max-min" data-entry="max-min">
+  <h3><code>max / min</code></h3>
+  <p class="what">الأكبر أو الأصغر بين رقمين.</p>
+  <div class="syntax"><code dir="ltr">max(10, 4)</code></div>
+  <pre class="example" dir="ltr"><code>print max(10, 4)
+print min(10, 4)</code></pre>
+  <a class="try" href="../?code=cHJpbnQgbWF4KDEwLCA0KQpwcmludCBtaW4oMTAsIDQp" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="random" data-entry="random">
+  <h3><code>random</code></h3>
+  <p class="what">رقم عشوائي صحيح بين الرقمين.</p>
+  <div class="syntax"><code dir="ltr">random(1, 10)</code></div>
+  <pre class="example" dir="ltr"><code>let dice = random(1, 6)
+print &quot;الزهر رمى &quot; + dice</code></pre>
+  <a class="try" href="../?code=bGV0IGRpY2UgPSByYW5kb20oMSwgNikKcHJpbnQgItin2YTYstmH2LEg2LHZhdmJICIgKyBkaWNl" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="page" data-group="page">
+  <h2>الصفحة والعناصر</h2>
+  <p class="blurb">بلوك page وكل العناصر اللي بتتكتب تحته: عناوين، نصوص، زراير، كروت، صور، لينكات.</p>
+  <article class="entry" id="page" data-entry="page">
+  <h3><code>page</code></h3>
+  <p class="what">أول أمر في كل صفحة: بيحدد اسمها وكل العناصر بتتكتب تحته متزوّغة؛ الملف الأول index.html وباقي الصفحات بتاخد file وبتطلع ملف HTML لوحدها.</p>
+  <div class="syntax"><code dir="ltr">page &quot;اسم الصفحة&quot; file &quot;products.html&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;الرئيسية&quot;
+  header
+    title &quot;متجر النور&quot; size 32
+  link &quot;products.html&quot; text &quot;المنتجات&quot;
+
+page &quot;المنتجات&quot; file &quot;products.html&quot;
+  header
+    title &quot;منتجاتنا&quot; size 28
+  link &quot;index.html&quot; text &quot;رجوع&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfZhNix2KbZitiz2YrYqSIKICBoZWFkZXIKICAgIHRpdGxlICLZhdiq2KzYsSDYp9mE2YbZiNixIiBzaXplIDMyCiAgbGluayAicHJvZHVjdHMuaHRtbCIgdGV4dCAi2KfZhNmF2YbYqtis2KfYqiIKCnBhZ2UgItin2YTZhdmG2KrYrNin2KoiIGZpbGUgInByb2R1Y3RzLmh0bWwiCiAgaGVhZGVyCiAgICB0aXRsZSAi2YXZhtiq2KzYp9iq2YbYpyIgc2l6ZSAyOAogIGxpbmsgImluZGV4Lmh0bWwiIHRleHQgItix2KzZiNi5Ig" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="header" data-entry="header">
+  <h3><code>header</code></h3>
+  <p class="what">أعلى الصفحة: بيتشيل العنوان والنص والزرار اللي تحت بعض.</p>
+  <div class="syntax"><code dir="ltr">header</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;متجري&quot;
+  header
+    title &quot;متجر النور&quot; size 34
+    text &quot;أحسن منتجات بأحسن سعر&quot; size 15</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYqtis2LHZiiIKICBoZWFkZXIKICAgIHRpdGxlICLZhdiq2KzYsSDYp9mE2YbZiNixIiBzaXplIDM0CiAgICB0ZXh0ICLYo9it2LPZhiDZhdmG2KrYrNin2Kog2KjYo9it2LPZhiDYs9i52LEiIHNpemUgMTU" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="section" data-entry="section">
+  <h3><code>section</code></h3>
+  <p class="what">قسم بعنوان، بيتشيل عناصر جواه — زي «المنتجات» أو «الحجوزات».</p>
+  <div class="syntax"><code dir="ltr">section &quot;اسم القسم&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;متجري&quot;
+  section &quot;المنتجات&quot;
+    item &quot;زيت زيتون&quot; 120
+    item &quot;عسل&quot; 250</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYqtis2LHZiiIKICBzZWN0aW9uICLYp9mE2YXZhtiq2KzYp9iqIgogICAgaXRlbSAi2LLZitiqINiy2YrYqtmI2YYiIDEyMAogICAgaXRlbSAi2LnYs9mEIiAyNTA" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="row" data-entry="row">
+  <h3><code>row</code></h3>
+  <p class="what">بيحط العناصر اللي جواه جنب بعض في صف واحد.</p>
+  <div class="syntax"><code dir="ltr">row</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;أرقام&quot;
+  row
+    card &quot;١٢&quot; text &quot;طلب&quot;
+    card &quot;٤٨&quot; text &quot;عميل&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KPYsdmC2KfZhSIKICByb3cKICAgIGNhcmQgItmh2aIiIHRleHQgIti32YTYqCIKICAgIGNhcmQgItmk2agiIHRleHQgIti52YXZitmEIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="column" data-entry="column">
+  <h3><code>column</code></h3>
+  <p class="what">عمود جوه row، بيشيل عناصر تحت بعض.</p>
+  <div class="syntax"><code dir="ltr">column</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;أرقام&quot;
+  row
+    column
+      title &quot;١٢&quot; size 28
+      text &quot;طلب&quot;
+    column
+      title &quot;٤٨&quot; size 28
+      text &quot;عميل&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KPYsdmC2KfZhSIKICByb3cKICAgIGNvbHVtbgogICAgICB0aXRsZSAi2aHZoiIgc2l6ZSAyOAogICAgICB0ZXh0ICLYt9mE2KgiCiAgICBjb2x1bW4KICAgICAgdGl0bGUgItmk2agiIHNpemUgMjgKICAgICAgdGV4dCAi2LnZhdmK2YQi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="title" data-entry="title">
+  <h3><code>title</code></h3>
+  <p class="what">عنوان كبير، وبياخد خصائص ستايل زي size وcolor.</p>
+  <div class="syntax"><code dir="ltr">title &quot;نص العنوان&quot; size 34</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;عنوان&quot;
+  title &quot;مصاريفي&quot; size 36 color &quot;#1F3D2B&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2LnZhtmI2KfZhiIKICB0aXRsZSAi2YXYtdin2LHZitmB2YoiIHNpemUgMzYgY29sb3IgIiMxRjNEMkIi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="text" data-entry="text">
+  <h3><code>text</code></h3>
+  <p class="what">صف نص عادي، بيتقرأ زي ما هو.</p>
+  <div class="syntax"><code dir="ltr">text &quot;نص عادي&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;نص&quot;
+  text &quot;الحجز بيتأكد بمكالمة قبل المعاد بيوم&quot; size 14</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YbYtSIKICB0ZXh0ICLYp9mE2K3YrNiyINio2YrYqtij2YPYryDYqNmF2YPYp9mE2YXYqSDZgtio2YQg2KfZhNmF2LnYp9ivINio2YrZiNmFIiBzaXplIDE0" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="button" data-entry="button">
+  <h3><code>button</code></h3>
+  <p class="what">زرار؛ بيفتح واتساب لو حطيت whatsapp، وبيتنادي عليه بـ on click لو مش واتساب.</p>
+  <div class="syntax"><code dir="ltr">button &quot;اطلب&quot; whatsapp &quot;01034409133&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;تواصل&quot;
+  button &quot;كلّمنا واتساب&quot; whatsapp &quot;01034409133&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KrZiNin2LXZhCIKICBidXR0b24gItmD2YTZkdmF2YbYpyDZiNin2KrYs9in2KgiIHdoYXRzYXBwICIwMTAzNDQwOTEzMyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="card" data-entry="card">
+  <h3><code>card</code></h3>
+  <p class="what">كارت فيه رقم كبير وتحته وصف صغير — للأرقام المهمة.</p>
+  <div class="syntax"><code dir="ltr">card &quot;١٢٣&quot; text &quot;طلب&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;لوحة&quot;
+  row
+    card &quot;١٢٣&quot; text &quot;طلب الشهر&quot;
+    card &quot;٩٨٠&quot; text &quot;جنيه مبيعات&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YTZiNit2KkiCiAgcm93CiAgICBjYXJkICLZodmi2aMiIHRleHQgIti32YTYqCDYp9mE2LTZh9ixIgogICAgY2FyZCAi2anZqNmgIiB0ZXh0ICLYrNmG2YrZhyDZhdio2YrYudin2Koi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="image" data-entry="image">
+  <h3><code>image</code></h3>
+  <p class="what">صورة من لينك، وبتتحمّل على طول (lazy).</p>
+  <div class="syntax"><code dir="ltr">image &quot;https://example.com/photo.jpg&quot; alt &quot;وصف&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;صور&quot;
+  image &quot;https://picsum.photos/600/300&quot; alt &quot;صورة تجريبية&quot; radius 16</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2LXZiNixIgogIGltYWdlICJodHRwczovL3BpY3N1bS5waG90b3MvNjAwLzMwMCIgYWx0ICLYtdmI2LHYqSDYqtis2LHZitio2YrYqSIgcmFkaXVzIDE2" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="link" data-entry="link">
+  <h3><code>link</code></h3>
+  <p class="what">لينك بيفتح صفحة تانية، والنص اللي بيتعرض بتحدده بـ text.</p>
+  <div class="syntax"><code dir="ltr">link &quot;https://wa.me/201000000000&quot; text &quot;كلّمنا&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;لينكات&quot;
+  link &quot;https://wa.me/201000000000&quot; text &quot;واتساب&quot;
+  link &quot;https://satr-lang.surge.sh&quot; text &quot;الموقع&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YTZitmG2YPYp9iqIgogIGxpbmsgImh0dHBzOi8vd2EubWUvMjAxMDAwMDAwMDAwIiB0ZXh0ICLZiNin2KrYs9in2KgiCiAgbGluayAiaHR0cHM6Ly9zYXRyLWxhbmcuc3VyZ2Uuc2giIHRleHQgItin2YTZhdmI2YLYuSI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="divider" data-entry="divider">
+  <h3><code>divider</code></h3>
+  <p class="what">خط فاصل رفيع بين الأقسام.</p>
+  <div class="syntax"><code dir="ltr">divider</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;فاصل&quot;
+  text &quot;قبل&quot;
+  divider
+  text &quot;بعد&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YHYp9i12YQiCiAgdGV4dCAi2YLYqNmEIgogIGRpdmlkZXIKICB0ZXh0ICLYqNi52K8i" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="spacer" data-entry="spacer">
+  <h3><code>spacer</code></h3>
+  <p class="what">مسافة فاضية بارتفاع تحدده بـ size.</p>
+  <div class="syntax"><code dir="ltr">spacer size 24</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;مسافات&quot;
+  text &quot;فوق&quot;
+  spacer size 40
+  text &quot;تحت&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYs9in2YHYp9iqIgogIHRleHQgItmB2YjZgiIKICBzcGFjZXIgc2l6ZSA0MAogIHRleHQgItiq2K3YqiI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="item" data-entry="item">
+  <h3><code>item</code></h3>
+  <p class="what">صف صنف بسعره، والاسم على جنب والسعر على الجنب التاني؛ و format &quot;arabic&quot; بيطلع السعر بأرقام عربية.</p>
+  <div class="syntax"><code dir="ltr">item &quot;اسم الصنف&quot; 175 format &quot;arabic&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;منيو&quot;
+  section &quot;المشروبات&quot;
+    item &quot;شاي&quot; 15 format &quot;arabic&quot;
+    item &quot;قهوة&quot; 30 format &quot;arabic&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXZhtmK2YgiCiAgc2VjdGlvbiAi2KfZhNmF2LTYsdmI2KjYp9iqIgogICAgaXRlbSAi2LTYp9mKIiAxNSBmb3JtYXQgImFyYWJpYyIKICAgIGl0ZW0gItmC2YfZiNipIiAzMCBmb3JtYXQgImFyYWJpYyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="output" data-entry="output">
+  <h3><code>output</code></h3>
+  <p class="what">صندوق بيتكتب فيه اللي بيطلع من print — من غيره الطباعة بتبقى في شريط تحت الصفحة.</p>
+  <div class="syntax"><code dir="ltr">output</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;حاسبة&quot;
+  form &quot;الحساب&quot;
+    input &quot;الكمية&quot; name &quot;qty&quot; type &quot;number&quot; required
+    send &quot;احسب&quot;
+  output
+
+on send &quot;احسب&quot;
+  print &quot;الكمية: &quot; + field &quot;qty&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K3Yp9iz2KjYqSIKICBmb3JtICLYp9mE2K3Ys9in2KgiCiAgICBpbnB1dCAi2KfZhNmD2YXZitipIiBuYW1lICJxdHkiIHR5cGUgIm51bWJlciIgcmVxdWlyZWQKICAgIHNlbmQgItin2K3Ys9ioIgogIG91dHB1dAoKb24gc2VuZCAi2KfYrdiz2KgiCiAgcHJpbnQgItin2YTZg9mF2YrYqTogIiArIGZpZWxkICJxdHki" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="style" data-group="style">
+  <h2>الستايل</h2>
+  <p class="blurb">خصائص بتتكتب جنب العنصر في نفس الأمر، أو تحت page للصفحة كلها.</p>
+  <article class="entry" id="style-size" data-entry="style-size">
+  <h3><code>size</code></h3>
+  <p class="what">حجم الخط بالبكسل.</p>
+  <div class="syntax"><code dir="ltr">size 34</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;خطوط&quot;
+  title &quot;كبير&quot; size 40
+  text &quot;صغير&quot; size 13</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K7Yt9mI2LciCiAgdGl0bGUgItmD2KjZitixIiBzaXplIDQwCiAgdGV4dCAi2LXYutmK2LEiIHNpemUgMTM" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-color" data-entry="style-color">
+  <h3><code>color</code></h3>
+  <p class="what">لون النص — كود لون أو اسم زي red.</p>
+  <div class="syntax"><code dir="ltr">color &quot;#B4470C&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;ألوان&quot;
+  title &quot;أحمر&quot; color &quot;#B4470C&quot;
+  text &quot;رمادي&quot; color &quot;gray&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KPZhNmI2KfZhiIKICB0aXRsZSAi2KPYrdmF2LEiIGNvbG9yICIjQjQ0NzBDIgogIHRleHQgItix2YXYp9iv2YoiIGNvbG9yICJncmF5Ig" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-background" data-entry="style-background">
+  <h3><code>background</code></h3>
+  <p class="what">لون الخلفية للعنصر، أو للصفحة كلها لو تحت page.</p>
+  <div class="syntax"><code dir="ltr">background &quot;#FFF8EF&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;خلفية&quot;
+  background &quot;#FFF8EF&quot;
+  section &quot;قسم&quot;
+    background &quot;#FFFFFF&quot;
+    text &quot;جوه القسم&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K7ZhNmB2YrYqSIKICBiYWNrZ3JvdW5kICIjRkZGOEVGIgogIHNlY3Rpb24gItmC2LPZhSIKICAgIGJhY2tncm91bmQgIiNGRkZGRkYiCiAgICB0ZXh0ICLYrNmI2Ycg2KfZhNmC2LPZhSI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-weight" data-entry="style-weight">
+  <h3><code>weight</code></h3>
+  <p class="what">تخن النص (400 عادي، 700 عريض).</p>
+  <div class="syntax"><code dir="ltr">weight 700</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;تخن&quot;
+  text &quot;عادي&quot; weight 400
+  text &quot;عريض&quot; weight 700</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KrYrtmGIgogIHRleHQgIti52KfYr9mKIiB3ZWlnaHQgNDAwCiAgdGV4dCAi2LnYsdmK2LYiIHdlaWdodCA3MDA" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-align" data-entry="style-align">
+  <h3><code>align</code></h3>
+  <p class="what">محاذاة النص: right أو left أو center.</p>
+  <div class="syntax"><code dir="ltr">align &quot;center&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;محاذاة&quot;
+  text &quot;في النص&quot; align &quot;center&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYrdin2LDYp9ipIgogIHRleHQgItmB2Yog2KfZhNmG2LUiIGFsaWduICJjZW50ZXIi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-padding" data-entry="style-padding">
+  <h3><code>padding</code></h3>
+  <p class="what">مسافة جوه العنصر من كل الجهات.</p>
+  <div class="syntax"><code dir="ltr">padding 24</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;حشو&quot;
+  section &quot;قسم&quot; padding 28
+    text &quot;جوه القسم&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K3YtNmIIgogIHNlY3Rpb24gItmC2LPZhSIgcGFkZGluZyAyOAogICAgdGV4dCAi2KzZiNmHINin2YTZgtiz2YUi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-radius" data-entry="style-radius">
+  <h3><code>radius</code></h3>
+  <p class="what">استدارة الأركان.</p>
+  <div class="syntax"><code dir="ltr">radius 16</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;أركان&quot;
+  image &quot;https://picsum.photos/400/200&quot; radius 20</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KPYsdmD2KfZhiIKICBpbWFnZSAiaHR0cHM6Ly9waWNzdW0ucGhvdG9zLzQwMC8yMDAiIHJhZGl1cyAyMA" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-width" data-entry="style-width">
+  <h3><code>width</code></h3>
+  <p class="what">عرض العنصر بالبكسل أو بنسبة زي &quot;60%&quot;.</p>
+  <div class="syntax"><code dir="ltr">width 320</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;عرض&quot;
+  button &quot;زرار بعرض&quot; width &quot;70%&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2LnYsdi2IgogIGJ1dHRvbiAi2LLYsdin2LEg2KjYudix2LYiIHdpZHRoICI3MCUi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-border" data-entry="style-border">
+  <h3><code>border</code></h3>
+  <p class="what">سُمك الإطار بالبكسل.</p>
+  <div class="syntax"><code dir="ltr">border 2</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;إطار&quot;
+  card &quot;١٢&quot; text &quot;بإطار&quot; border 2</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KXYt9in2LEiCiAgY2FyZCAi2aHZoiIgdGV4dCAi2KjYpdi32KfYsSIgYm9yZGVyIDI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-shadow" data-entry="style-shadow">
+  <h3><code>shadow</code></h3>
+  <p class="what">ظل العنصر: soft أو strong أو none.</p>
+  <div class="syntax"><code dir="ltr">shadow &quot;soft&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;ظل&quot;
+  card &quot;٧&quot; text &quot;بظل&quot; shadow &quot;strong&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2LjZhCIKICBjYXJkICLZpyIgdGV4dCAi2KjYuNmEIiBzaGFkb3cgInN0cm9uZyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-font" data-entry="style-font">
+  <h3><code>font</code></h3>
+  <p class="what">خط الصفحة كلها (بيتحمّل من جوجل).</p>
+  <div class="syntax"><code dir="ltr">font &quot;Cairo&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;خط&quot;
+  font &quot;Cairo&quot;
+  title &quot;بخط القاهرة&quot; size 32</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K7YtyIKICBmb250ICJDYWlybyIKICB0aXRsZSAi2KjYrti3INin2YTZgtin2YfYsdipIiBzaXplIDMy" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="style-direction" data-entry="style-direction">
+  <h3><code>direction</code></h3>
+  <p class="what">اتجاه الصفحة: rtl للعربي (الافتراضي) أو ltr للإنجليزي.</p>
+  <div class="syntax"><code dir="ltr">direction &quot;rtl&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;اتجاه&quot;
+  direction &quot;ltr&quot;
+  title &quot;English page&quot; size 30</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfYqtis2KfZhyIKICBkaXJlY3Rpb24gImx0ciIKICB0aXRsZSAiRW5nbGlzaCBwYWdlIiBzaXplIDMw" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="events" data-group="events">
+  <h2>الأحداث والحركة</h2>
+  <p class="blurb">اللي يحصل لما حد يدوس: on click، on send، set، show، hide، go.</p>
+  <article class="entry" id="on-click" data-entry="on-click">
+  <h3><code>on click</code></h3>
+  <p class="what">بينفّذ السطور اللي تحته لما حد يدوس على العنصر اللي اسمه كده.</p>
+  <div class="syntax"><code dir="ltr">on click &quot;اسم العنصر&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;عداد&quot;
+  title &quot;0&quot; size 40
+  button &quot;زوّد&quot;
+
+let n = 0
+
+on click &quot;زوّد&quot;
+  let n = n + 1
+  set &quot;0&quot; text n</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2LnYr9in2K8iCiAgdGl0bGUgIjAiIHNpemUgNDAKICBidXR0b24gItiy2YjZkdivIgoKbGV0IG4gPSAwCgpvbiBjbGljayAi2LLZiNmR2K8iCiAgbGV0IG4gPSBuICsgMQogIHNldCAiMCIgdGV4dCBu" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="on-send" data-entry="on-send">
+  <h3><code>on send</code></h3>
+  <p class="what">بينفّذ السطور اللي تحته لما الفورم يتبعت، وبعد كده تقدر تقرا الخانات بـ field.</p>
+  <div class="syntax"><code dir="ltr">on send &quot;اسم زرار الإرسال&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;مصاريفي&quot;
+  form &quot;مصروف جديد&quot;
+    input &quot;اسم المصروف&quot; name &quot;name&quot; required
+    input &quot;المبلغ&quot; name &quot;amount&quot; type &quot;number&quot; required
+    send &quot;أضف&quot;
+  list &quot;expenses&quot; empty &quot;لسه مفيش&quot;
+
+on send &quot;أضف&quot;
+  add to &quot;expenses&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYtdin2LHZitmB2YoiCiAgZm9ybSAi2YXYtdix2YjZgSDYrNiv2YrYryIKICAgIGlucHV0ICLYp9iz2YUg2KfZhNmF2LXYsdmI2YEiIG5hbWUgIm5hbWUiIHJlcXVpcmVkCiAgICBpbnB1dCAi2KfZhNmF2KjZhNi6IiBuYW1lICJhbW91bnQiIHR5cGUgIm51bWJlciIgcmVxdWlyZWQKICAgIHNlbmQgItij2LbZgSIKICBsaXN0ICJleHBlbnNlcyIgZW1wdHkgItmE2LPZhyDZhdmB2YrYtCIKCm9uIHNlbmQgItij2LbZgSIKICBhZGQgdG8gImV4cGVuc2VzIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="set" data-entry="set">
+  <h3><code>set</code></h3>
+  <p class="what">بيغيّر النص اللي جوه عنصر — زي عنوان بيتحول لرقم العداد.</p>
+  <div class="syntax"><code dir="ltr">set &quot;اسم العنصر&quot; text قيمة</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;اسم&quot;
+  title &quot;محمد&quot; size 30
+  button &quot;غيّر&quot;
+
+on click &quot;غيّر&quot;
+  set &quot;محمد&quot; text &quot;سارة&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfYs9mFIgogIHRpdGxlICLZhdit2YXYryIgc2l6ZSAzMAogIGJ1dHRvbiAi2LrZitmR2LEiCgpvbiBjbGljayAi2LrZitmR2LEiCiAgc2V0ICLZhdit2YXYryIgdGV4dCAi2LPYp9ix2Kki" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="show" data-entry="show">
+  <h3><code>show</code></h3>
+  <p class="what">بيظهر عنصر كان مخفي؛ وينفع تحط شرط في نفس الأمر: show &quot;ملاحظة&quot; if total &gt; 500.</p>
+  <div class="syntax"><code dir="ltr">show &quot;اسم العنصر&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;تنبيه&quot;
+  text &quot;المبلغ كبير&quot; size 15 color &quot;#B4470C&quot;
+  form &quot;الحساب&quot;
+    input &quot;المبلغ&quot; name &quot;amount&quot; type &quot;number&quot; required
+    send &quot;احسب&quot;
+
+hide &quot;المبلغ كبير&quot;
+
+on send &quot;احسب&quot;
+  show &quot;المبلغ كبير&quot; if number(field &quot;amount&quot;) &gt; 500</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KrZhtio2YrZhyIKICB0ZXh0ICLYp9mE2YXYqNmE2Log2YPYqNmK2LEiIHNpemUgMTUgY29sb3IgIiNCNDQ3MEMiCiAgZm9ybSAi2KfZhNit2LPYp9ioIgogICAgaW5wdXQgItin2YTZhdio2YTYuiIgbmFtZSAiYW1vdW50IiB0eXBlICJudW1iZXIiIHJlcXVpcmVkCiAgICBzZW5kICLYp9it2LPYqCIKCmhpZGUgItin2YTZhdio2YTYuiDZg9io2YrYsSIKCm9uIHNlbmQgItin2K3Ys9ioIgogIHNob3cgItin2YTZhdio2YTYuiDZg9io2YrYsSIgaWYgbnVtYmVyKGZpZWxkICJhbW91bnQiKSA-IDUwMA" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="hide" data-entry="hide">
+  <h3><code>hide</code></h3>
+  <p class="what">بيخفي عنصر من غير ما تمسحه، ويرجع بـ show.</p>
+  <div class="syntax"><code dir="ltr">hide &quot;اسم العنصر&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;إخفاء&quot;
+  text &quot;هتلاقيها مخفية&quot; size 15
+  button &quot;اظهرها&quot;
+
+hide &quot;هتلاقيها مخفية&quot;
+
+on click &quot;اظهرها&quot;
+  show &quot;هتلاقيها مخفية&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KXYrtmB2KfYoSIKICB0ZXh0ICLZh9iq2YTYp9mC2YrZh9inINmF2K7ZgdmK2KkiIHNpemUgMTUKICBidXR0b24gItin2LjZh9ix2YfYpyIKCmhpZGUgItmH2KrZhNin2YLZitmH2Kcg2YXYrtmB2YrYqSIKCm9uIGNsaWNrICLYp9i42YfYsdmH2KciCiAgc2hvdyAi2YfYqtmE2KfZgtmK2YfYpyDZhdiu2YHZitipIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="go" data-entry="go">
+  <h3><code>go</code></h3>
+  <p class="what">بيفتح لينك أو صفحة تانية.</p>
+  <div class="syntax"><code dir="ltr">go &quot;https://example.com&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;تحويل&quot;
+  button &quot;افتح جوجل&quot;
+
+on click &quot;افتح جوجل&quot;
+  go &quot;https://google.com&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KrYrdmI2YrZhCIKICBidXR0b24gItin2YHYqtitINis2YjYrNmEIgoKb24gY2xpY2sgItin2YHYqtitINis2YjYrNmEIgogIGdvICJodHRwczovL2dvb2dsZS5jb20i" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="query" data-entry="query">
+  <h3><code>query</code></h3>
+  <p class="what">بيقرا قيمة من لينك الصفحة زي ?p=coffee، وينفع تستخدمها في شرط show أو hide.</p>
+  <div class="syntax"><code dir="ltr">let kind = query &quot;p&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;المنتج&quot;
+  title &quot;قهوة عربية&quot; size 26
+  button &quot;شوف الشاي&quot;
+
+on click &quot;شوف الشاي&quot;
+  go &quot;product.html?p=tea&quot;
+
+show &quot;قهوة عربية&quot; if query &quot;p&quot; == &quot;coffee&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfZhNmF2YbYqtisIgogIHRpdGxlICLZgtmH2YjYqSDYudix2KjZitipIiBzaXplIDI2CiAgYnV0dG9uICLYtNmI2YEg2KfZhNi02KfZiiIKCm9uIGNsaWNrICLYtNmI2YEg2KfZhNi02KfZiiIKICBnbyAicHJvZHVjdC5odG1sP3A9dGVhIgoKc2hvdyAi2YLZh9mI2Kkg2LnYsdio2YrYqSIgaWYgcXVlcnkgInAiID09ICJjb2ZmZWUi" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="forms" data-group="forms">
+  <h2>الفورم</h2>
+  <p class="blurb">form وinput وselect وsend، وقراءة اللي المستخدم كتبه بـ field.</p>
+  <article class="entry" id="form" data-entry="form">
+  <h3><code>form</code></h3>
+  <p class="what">بلوك الفورم: بيتشيل input وselect وsend، وبيظهر ككارت بعنوان؛ القيم بتتفضى بعد الإرسال، و keep بيخليها تفضل في الخانات — للحاسبة أو أي حاجة بتتغير فيها العملية وتفضل الأرقام.</p>
+  <div class="syntax"><code dir="ltr">form &quot;عنوان الفورم&quot; keep</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;حاسبة&quot;
+  form &quot;الحساب&quot; keep
+    input &quot;الرقم الأول&quot; name &quot;a&quot; type &quot;number&quot; required
+    input &quot;الرقم التاني&quot; name &quot;b&quot; type &quot;number&quot; required
+    send &quot;احسب&quot;
+  title &quot;النتيجة&quot; size 20
+
+on send &quot;احسب&quot;
+  set &quot;النتيجة&quot; text &quot;الناتج: &quot; + (number (field &quot;a&quot;) + number (field &quot;b&quot;))</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K3Yp9iz2KjYqSIKICBmb3JtICLYp9mE2K3Ys9in2KgiIGtlZXAKICAgIGlucHV0ICLYp9mE2LHZgtmFINin2YTYo9mI2YQiIG5hbWUgImEiIHR5cGUgIm51bWJlciIgcmVxdWlyZWQKICAgIGlucHV0ICLYp9mE2LHZgtmFINin2YTYqtin2YbZiiIgbmFtZSAiYiIgdHlwZSAibnVtYmVyIiByZXF1aXJlZAogICAgc2VuZCAi2KfYrdiz2KgiCiAgdGl0bGUgItin2YTZhtiq2YrYrNipIiBzaXplIDIwCgpvbiBzZW5kICLYp9it2LPYqCIKICBzZXQgItin2YTZhtiq2YrYrNipIiB0ZXh0ICLYp9mE2YbYp9iq2Kw6ICIgKyAobnVtYmVyIChmaWVsZCAiYSIpICsgbnVtYmVyIChmaWVsZCAiYiIpKQ" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="input" data-entry="input">
+  <h3><code>input</code></h3>
+  <p class="what">خانة كتابة: name هو اسم الخانة، type يحدد نوعها (text أو tel أو email أو number أو date أو textarea)، وrequired يخليها إجبارية.</p>
+  <div class="syntax"><code dir="ltr">input &quot;الاسم&quot; name &quot;name&quot; required placeholder &quot;اكتب اسمك&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;تسجيل&quot;
+  form &quot;التسجيل&quot;
+    input &quot;الاسم&quot; name &quot;name&quot; required placeholder &quot;الاسم بالكامل&quot;
+    input &quot;الموبايل&quot; name &quot;phone&quot; type &quot;tel&quot; required
+    input &quot;السن&quot; name &quot;age&quot; type &quot;number&quot; required
+    send &quot;سجّل&quot;
+  list &quot;members&quot; empty &quot;مفيش حد سجل&quot;
+
+on send &quot;سجّل&quot;
+  add to &quot;members&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KrYs9is2YrZhCIKICBmb3JtICLYp9mE2KrYs9is2YrZhCIKICAgIGlucHV0ICLYp9mE2KfYs9mFIiBuYW1lICJuYW1lIiByZXF1aXJlZCBwbGFjZWhvbGRlciAi2KfZhNin2LPZhSDYqNin2YTZg9in2YXZhCIKICAgIGlucHV0ICLYp9mE2YXZiNio2KfZitmEIiBuYW1lICJwaG9uZSIgdHlwZSAidGVsIiByZXF1aXJlZAogICAgaW5wdXQgItin2YTYs9mGIiBuYW1lICJhZ2UiIHR5cGUgIm51bWJlciIgcmVxdWlyZWQKICAgIHNlbmQgItiz2KzZkdmEIgogIGxpc3QgIm1lbWJlcnMiIGVtcHR5ICLZhdmB2YrYtCDYrdivINiz2KzZhCIKCm9uIHNlbmQgItiz2KzZkdmEIgogIGFkZCB0byAibWVtYmVycyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="select" data-entry="select">
+  <h3><code>select</code></h3>
+  <p class="what">قايمة اختيار من حاجات ثابتة؛ الاختيارات بتتكتب تحتها بـ option.</p>
+  <div class="syntax"><code dir="ltr">select &quot;الخدمة&quot; name &quot;service&quot; required placeholder &quot;اختار الخدمة&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;حجز&quot;
+  form &quot;الحجز&quot;
+    select &quot;الخدمة&quot; name &quot;service&quot; required placeholder &quot;اختار الخدمة&quot;
+      option &quot;قص شعر&quot;
+      option &quot;حلاقة&quot;
+      option &quot;تنظيف&quot;
+    send &quot;احجز&quot;
+  list &quot;bookings&quot; empty &quot;مفيش حجوزات&quot;
+
+on send &quot;احجز&quot;
+  add to &quot;bookings&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K3YrNiyIgogIGZvcm0gItin2YTYrdis2LIiCiAgICBzZWxlY3QgItin2YTYrtiv2YXYqSIgbmFtZSAic2VydmljZSIgcmVxdWlyZWQgcGxhY2Vob2xkZXIgItin2K7Yqtin2LEg2KfZhNiu2K_ZhdipIgogICAgICBvcHRpb24gItmC2LUg2LTYudixIgogICAgICBvcHRpb24gItit2YTYp9mC2KkiCiAgICAgIG9wdGlvbiAi2KrZhti42YrZgSIKICAgIHNlbmQgItin2K3YrNiyIgogIGxpc3QgImJvb2tpbmdzIiBlbXB0eSAi2YXZgdmK2LQg2K3YrNmI2LLYp9iqIgoKb24gc2VuZCAi2KfYrdis2LIiCiAgYWRkIHRvICJib29raW5ncyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="option" data-entry="option">
+  <h3><code>option</code></h3>
+  <p class="what">اختيار جوه select؛ value اختياري لو عايز القيمة اللي تتخزن تختلف عن النص.</p>
+  <div class="syntax"><code dir="ltr">option &quot;قص شعر&quot; value &quot;haircut&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;حجز&quot;
+  form &quot;الحجز&quot;
+    select &quot;الخدمة&quot; name &quot;service&quot;
+      option &quot;قص شعر&quot; value &quot;haircut&quot;
+      option &quot;تنظيف&quot; value &quot;clean&quot;
+    send &quot;احجز&quot;
+  output
+
+on send &quot;احجز&quot;
+  print &quot;اختار: &quot; + field &quot;service&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K3YrNiyIgogIGZvcm0gItin2YTYrdis2LIiCiAgICBzZWxlY3QgItin2YTYrtiv2YXYqSIgbmFtZSAic2VydmljZSIKICAgICAgb3B0aW9uICLZgti1INi02LnYsSIgdmFsdWUgImhhaXJjdXQiCiAgICAgIG9wdGlvbiAi2KrZhti42YrZgSIgdmFsdWUgImNsZWFuIgogICAgc2VuZCAi2KfYrdis2LIiCiAgb3V0cHV0CgpvbiBzZW5kICLYp9it2KzYsiIKICBwcmludCAi2KfYrtiq2KfYsTogIiArIGZpZWxkICJzZXJ2aWNlIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="send" data-entry="send">
+  <h3><code>send</code></h3>
+  <p class="what">زرار إرسال الفورم؛ لو حطيت to بيروح للّينك بالبيانات، ولو مش حاطط لازم يكون فيه on send.</p>
+  <div class="syntax"><code dir="ltr">send &quot;ابعت الطلب&quot; to &quot;https://example.com/order&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;تواصل&quot;
+  form &quot;ابعتلنا&quot;
+    input &quot;اسمك&quot; name &quot;name&quot; required
+    input &quot;رسالتك&quot; name &quot;message&quot; type &quot;textarea&quot; required
+    send &quot;ابعت&quot; done &quot;وصلت، شكراً&quot;
+  output
+
+on send &quot;ابعت&quot;
+  print &quot;رسالة من &quot; + field &quot;name&quot; + &quot;: &quot; + field &quot;message&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KrZiNin2LXZhCIKICBmb3JtICLYp9io2LnYqtmE2YbYpyIKICAgIGlucHV0ICLYp9iz2YXZgyIgbmFtZSAibmFtZSIgcmVxdWlyZWQKICAgIGlucHV0ICLYsdiz2KfZhNiq2YMiIG5hbWUgIm1lc3NhZ2UiIHR5cGUgInRleHRhcmVhIiByZXF1aXJlZAogICAgc2VuZCAi2KfYqNi52KoiIGRvbmUgItmI2LXZhNiq2Iwg2LTZg9ix2KfZiyIKICBvdXRwdXQKCm9uIHNlbmQgItin2KjYudiqIgogIHByaW50ICLYsdiz2KfZhNipINmF2YYgIiArIGZpZWxkICJuYW1lIiArICI6ICIgKyBmaWVsZCAibWVzc2FnZSI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="field" data-entry="field">
+  <h3><code>field</code></h3>
+  <p class="what">بيقرا قيمة خانة من الفورم اللي اتبعت، وبيتكتب جوه on send بس.</p>
+  <div class="syntax"><code dir="ltr">field &quot;amount&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;حاسبة&quot;
+  form &quot;الحساب&quot;
+    input &quot;الكمية&quot; name &quot;qty&quot; type &quot;number&quot; required
+    input &quot;السعر&quot; name &quot;price&quot; type &quot;number&quot; required
+    send &quot;احسب&quot;
+  title &quot;0&quot; size 30
+
+on send &quot;احسب&quot;
+  let total = number(field &quot;qty&quot;) * number(field &quot;price&quot;)
+  set &quot;0&quot; text total</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2K3Yp9iz2KjYqSIKICBmb3JtICLYp9mE2K3Ys9in2KgiCiAgICBpbnB1dCAi2KfZhNmD2YXZitipIiBuYW1lICJxdHkiIHR5cGUgIm51bWJlciIgcmVxdWlyZWQKICAgIGlucHV0ICLYp9mE2LPYudixIiBuYW1lICJwcmljZSIgdHlwZSAibnVtYmVyIiByZXF1aXJlZAogICAgc2VuZCAi2KfYrdiz2KgiCiAgdGl0bGUgIjAiIHNpemUgMzAKCm9uIHNlbmQgItin2K3Ys9ioIgogIGxldCB0b3RhbCA9IG51bWJlcihmaWVsZCAicXR5IikgKiBudW1iZXIoZmllbGQgInByaWNlIikKICBzZXQgIjAiIHRleHQgdG90YWw" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="data" data-group="data">
+  <h2>القوايم والبيانات</h2>
+  <p class="blurb">قوايم بتتحفظ في المتصفح: list وadd to وtotal، وبحث وتعديل ومسح.</p>
+  <article class="entry" id="list" data-entry="list">
+  <h3><code>list</code></h3>
+  <p class="what">قايمة بتتحفظ في المتصفح وبتفضل بعد ما تقفل الصفحة؛ تقدر تضيف عليها بحث وتعديل ومسح بتأكيد، و meta بيحدد خانة تتعرض جنب الاسم.</p>
+  <div class="syntax"><code dir="ltr">list &quot;cart&quot; empty &quot;السلة فاضية&quot; delete &quot;امسح&quot; meta &quot;details&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;مصاريفي&quot;
+  form &quot;مصروف جديد&quot;
+    input &quot;اسم المصروف&quot; name &quot;name&quot; required
+    input &quot;المبلغ&quot; name &quot;amount&quot; type &quot;number&quot; required
+    send &quot;أضف&quot;
+  section &quot;آخر المصاريف&quot;
+    list &quot;expenses&quot; empty &quot;لسه مفيش مصاريف&quot; search &quot;name&quot; edit &quot;عدّل&quot; delete &quot;امسح&quot; confirm &quot;متأكد؟&quot; meta &quot;amount&quot;
+
+on send &quot;أضف&quot;
+  add to &quot;expenses&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYtdin2LHZitmB2YoiCiAgZm9ybSAi2YXYtdix2YjZgSDYrNiv2YrYryIKICAgIGlucHV0ICLYp9iz2YUg2KfZhNmF2LXYsdmI2YEiIG5hbWUgIm5hbWUiIHJlcXVpcmVkCiAgICBpbnB1dCAi2KfZhNmF2KjZhNi6IiBuYW1lICJhbW91bnQiIHR5cGUgIm51bWJlciIgcmVxdWlyZWQKICAgIHNlbmQgItij2LbZgSIKICBzZWN0aW9uICLYotiu2LEg2KfZhNmF2LXYp9ix2YrZgSIKICAgIGxpc3QgImV4cGVuc2VzIiBlbXB0eSAi2YTYs9mHINmF2YHZiti0INmF2LXYp9ix2YrZgSIgc2VhcmNoICJuYW1lIiBlZGl0ICLYudiv2ZHZhCIgZGVsZXRlICLYp9mF2LPYrSIgY29uZmlybSAi2YXYqtij2YPYr9ifIiBtZXRhICJhbW91bnQiCgpvbiBzZW5kICLYo9i22YEiCiAgYWRkIHRvICJleHBlbnNlcyI" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="add-to" data-entry="add-to">
+  <h3><code>add to</code></h3>
+  <p class="what">بيضيف صف جديد للقايمة بالبيانات اللي في الفورم؛ وينفع تحدد قيم بنفسك زي name وprice عشان تضيف حاجة معينة من زرار.</p>
+  <div class="syntax"><code dir="ltr">add to &quot;cart&quot; name &quot;قهوة&quot; price 120 qty 1</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;المنتجات&quot;
+  button &quot;أضف قهوة&quot;
+  list &quot;cart&quot; empty &quot;السلة فاضية&quot; meta &quot;details&quot;
+
+on click &quot;أضف قهوة&quot;
+  add to &quot;cart&quot; name &quot;قهوة ٢٥٠ جم&quot; price 120 qty 1 details &quot;١ × 120 جنيه&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfZhNmF2YbYqtis2KfYqiIKICBidXR0b24gItij2LbZgSDZgtmH2YjYqSIKICBsaXN0ICJjYXJ0IiBlbXB0eSAi2KfZhNiz2YTYqSDZgdin2LbZitipIiBtZXRhICJkZXRhaWxzIgoKb24gY2xpY2sgItij2LbZgSDZgtmH2YjYqSIKICBhZGQgdG8gImNhcnQiIG5hbWUgItmC2YfZiNipINmi2aXZoCDYrNmFIiBwcmljZSAxMjAgcXR5IDEgZGV0YWlscyAi2aEgw5cgMTIwINis2YbZitmHIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="clear" data-entry="clear">
+  <h3><code>clear</code></h3>
+  <p class="what">بيفضي قايمة محفوظة كلها — زي السلة بعد ما الأوردر يتم.</p>
+  <div class="syntax"><code dir="ltr">clear &quot;cart&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;السلة&quot;
+  list &quot;cart&quot; empty &quot;السلة فاضية&quot;
+  button &quot;افضي السلة&quot;
+
+on click &quot;افضي السلة&quot;
+  clear &quot;cart&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfZhNiz2YTYqSIKICBsaXN0ICJjYXJ0IiBlbXB0eSAi2KfZhNiz2YTYqSDZgdin2LbZitipIgogIGJ1dHRvbiAi2KfZgdi22Yog2KfZhNiz2YTYqSIKCm9uIGNsaWNrICLYp9mB2LbZiiDYp9mE2LPZhNipIgogIGNsZWFyICJjYXJ0Ig" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="total" data-entry="total">
+  <h3><code>total</code></h3>
+  <p class="what">بيجمع خانة رقم في قايمة ويعرضها؛ لو حطيت times بيضربها في خانة تانية الأول (سعر × كمية)، و format بيظبط الشكل.</p>
+  <div class="syntax"><code dir="ltr">total &quot;cart&quot; field &quot;price&quot; times &quot;qty&quot; text &quot;الإجمالي&quot; format &quot;arabic thousands&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;السلة&quot;
+  list &quot;cart&quot; empty &quot;السلة فاضية&quot; delete &quot;امسح&quot; meta &quot;details&quot;
+  total &quot;cart&quot; field &quot;price&quot; times &quot;qty&quot; text &quot;الإجمالي&quot; format &quot;arabic thousands&quot;
+  total &quot;cart&quot; field &quot;qty&quot; text &quot;عدد القطع&quot; format &quot;arabic&quot;</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2KfZhNiz2YTYqSIKICBsaXN0ICJjYXJ0IiBlbXB0eSAi2KfZhNiz2YTYqSDZgdin2LbZitipIiBkZWxldGUgItin2YXYs9itIiBtZXRhICJkZXRhaWxzIgogIHRvdGFsICJjYXJ0IiBmaWVsZCAicHJpY2UiIHRpbWVzICJxdHkiIHRleHQgItin2YTYpdis2YXYp9mE2YoiIGZvcm1hdCAiYXJhYmljIHRob3VzYW5kcyIKICB0b3RhbCAiY2FydCIgZmllbGQgInF0eSIgdGV4dCAi2LnYr9ivINin2YTZgti32LkiIGZvcm1hdCAiYXJhYmljIg" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="app" data-group="app">
+  <h2>التثبيت والتطبيق</h2>
+  <p class="blurb">أمر واحد يخلي الصفحة تطبيق يتثبت على الموبايل والكمبيوتر.</p>
+  <article class="entry" id="install" data-entry="install">
+  <h3><code>install</code></h3>
+  <p class="what">بيخلي الصفحة تطبيق يتثبت على الموبايل والكمبيوتر، وبيطلع معاه ملف manifest وأيقونات وشغل أوفلاين.</p>
+  <div class="syntax"><code dir="ltr">install &quot;مصاريفي&quot; background &quot;#1F3D2B&quot;</code></div>
+  <pre class="example" dir="ltr"><code>page &quot;مصاريفي&quot;
+  install &quot;مصاريفي&quot; background &quot;#1F3D2B&quot;
+  header
+    title &quot;مصاريفي&quot; size 32
+    text &quot;سجّل مصاريفك والمجموع بيتحدّث لوحده&quot; size 15</code></pre>
+  <a class="try" href="../?code=cGFnZSAi2YXYtdin2LHZitmB2YoiCiAgaW5zdGFsbCAi2YXYtdin2LHZitmB2YoiIGJhY2tncm91bmQgIiMxRjNEMkIiCiAgaGVhZGVyCiAgICB0aXRsZSAi2YXYtdin2LHZitmB2YoiIHNpemUgMzIKICAgIHRleHQgItiz2KzZkdmEINmF2LXYp9ix2YrZgdmDINmI2KfZhNmF2KzZhdmI2Lkg2KjZitiq2K3Yr9mR2Ksg2YTZiNit2K_ZhyIgc2l6ZSAxNQ" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+<section class="group" id="store" data-group="store">
+  <h2>ملف المحل</h2>
+  <p class="blurb">طريقة تانية لكتابة الملف: توصف محل بأسعاره، والكمبايلر يطلع صفحة محل كاملة بالسلة وأوردر واتساب.</p>
+  <article class="entry" id="store" data-entry="store">
+  <h3><code>store</code></h3>
+  <p class="what">بدل page: بتوصف محل بأسعاره، والكمبايلر يطلع صفحة محل كاملة بالسلة وأوردر واتساب.</p>
+  <div class="syntax"><code dir="ltr">store &quot;اسم المحل&quot;</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;فطير بابا&quot;
+  phone &quot;01034409133&quot;
+  whatsapp &quot;01034409133&quot;
+
+  section &quot;مشتلت&quot;
+    item &quot;فطير مشلتت وسط&quot; 175</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmB2LfZitixINio2KfYqNinIgogIHBob25lICIwMTAzNDQwOTEzMyIKICB3aGF0c2FwcCAiMDEwMzQ0MDkxMzMiCgogIHNlY3Rpb24gItmF2LTYqtmE2KoiCiAgICBpdGVtICLZgdi32YrYsSDZhdi02YTYqtiqINmI2LPYtyIgMTc1" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="store-phone" data-entry="store-phone">
+  <h3><code>phone</code></h3>
+  <p class="what">تليفون المحل اللي بيظهر في صفحة المحل.</p>
+  <div class="syntax"><code dir="ltr">phone &quot;01034409133&quot;</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;محل&quot;
+  phone &quot;01034409133&quot;
+  section &quot;مشروبات&quot;
+    item &quot;شاي&quot; 15</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmF2K3ZhCIKICBwaG9uZSAiMDEwMzQ0MDkxMzMiCiAgc2VjdGlvbiAi2YXYtNix2YjYqNin2KoiCiAgICBpdGVtICLYtNin2YoiIDE1" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="store-whatsapp" data-entry="store-whatsapp">
+  <h3><code>whatsapp</code></h3>
+  <p class="what">رقم الواتساب اللي الأوردر بيتبعت عليه.</p>
+  <div class="syntax"><code dir="ltr">whatsapp &quot;01034409133&quot;</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;محل&quot;
+  whatsapp &quot;01034409133&quot;
+  section &quot;مشروبات&quot;
+    item &quot;شاي&quot; 15</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmF2K3ZhCIKICB3aGF0c2FwcCAiMDEwMzQ0MDkxMzMiCiAgc2VjdGlvbiAi2YXYtNix2YjYqNin2KoiCiAgICBpdGVtICLYtNin2YoiIDE1" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="store-address" data-entry="store-address">
+  <h3><code>address</code></h3>
+  <p class="what">عنوان المحل اللي بيتكتب في الهيدر.</p>
+  <div class="syntax"><code dir="ltr">address &quot;مصر الجديدة، ميدان هليوبوليس&quot;</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;محل&quot;
+  address &quot;مصر الجديدة، ميدان هليوبوليس&quot;
+  section &quot;مشروبات&quot;
+    item &quot;شاي&quot; 15</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmF2K3ZhCIKICBhZGRyZXNzICLZhdi12LEg2KfZhNis2K_Zitiv2KnYjCDZhdmK2K_Yp9mGINmH2YTZitmI2KjZiNmE2YrYsyIKICBzZWN0aW9uICLZhdi02LHZiNio2KfYqiIKICAgIGl0ZW0gIti02KfZiiIgMTU" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="store-currency" data-entry="store-currency">
+  <h3><code>currency</code></h3>
+  <p class="what">عملة الأسعار اللي بتظهر جنب كل صنف.</p>
+  <div class="syntax"><code dir="ltr">currency &quot;EGP&quot;</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;محل&quot;
+  currency &quot;EGP&quot;
+  section &quot;مشروبات&quot;
+    item &quot;شاي&quot; 15</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmF2K3ZhCIKICBjdXJyZW5jeSAiRUdQIgogIHNlY3Rpb24gItmF2LTYsdmI2KjYp9iqIgogICAgaXRlbSAi2LTYp9mKIiAxNQ" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="store-section" data-entry="store-section">
+  <h3><code>section (محل)</code></h3>
+  <p class="what">قسم جوه المحل، بيتشيل أصنافه تحته.</p>
+  <div class="syntax"><code dir="ltr">section &quot;اسم القسم&quot;</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;محل&quot;
+  section &quot;مشروبات&quot;
+    item &quot;شاي&quot; 15
+    item &quot;قهوة&quot; 30</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmF2K3ZhCIKICBzZWN0aW9uICLZhdi02LHZiNio2KfYqiIKICAgIGl0ZW0gIti02KfZiiIgMTUKICAgIGl0ZW0gItmC2YfZiNipIiAzMA" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+<article class="entry" id="store-item" data-entry="store-item">
+  <h3><code>item (محل)</code></h3>
+  <p class="what">صنف بسعره جوه قسم في ملف المحل.</p>
+  <div class="syntax"><code dir="ltr">item &quot;شاي&quot; 15</code></div>
+  <pre class="example" dir="ltr"><code>store &quot;محل&quot;
+  section &quot;مشروبات&quot;
+    item &quot;شاي&quot; 15</code></pre>
+  <a class="try" href="../?code=c3RvcmUgItmF2K3ZhCIKICBzZWN0aW9uICLZhdi02LHZiNio2KfYqiIKICAgIGl0ZW0gIti02KfZiiIgMTU" target="_blank" rel="noopener">جرّبه ▸</a>
+</article>
+</section>
+  </main>
+</div>
+<footer>Star — الصفحة دي بتتولد من تعريف اللغة نفسه، فمش ممكن تختلف عن اللي الكمبايلر بيقبله.</footer>
+<script>
+(function () {
+  var search = document.getElementById('search');
+  var entries = [].slice.call(document.querySelectorAll('.entry'));
+  var groups = [].slice.call(document.querySelectorAll('.group'));
+  var navItems = [].slice.call(document.querySelectorAll('[data-nav]'));
+  var emptyNote = document.getElementById('empty-note');
+
+  function apply() {
+    var query = (search.value || '').trim().toLowerCase();
+    document.body.classList.toggle('filtering', query.length > 0);
+    var visible = 0;
+    entries.forEach(function (entry) {
+      var hit = !query || entry.textContent.toLowerCase().indexOf(query) !== -1;
+      entry.classList.toggle('hidden', !hit);
+      if (hit) visible++;
+    });
+    groups.forEach(function (group) {
+      var shown = group.querySelectorAll('.entry:not(.hidden)').length;
+      group.classList.toggle('hidden', shown === 0);
+    });
+    navItems.forEach(function (link) {
+      var target = document.getElementById(link.getAttribute('data-nav'));
+      link.parentNode.classList.toggle('hidden', !!target && target.classList.contains('hidden'));
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+
+  var side = document.getElementById('side');
+  var narrow = window.matchMedia('(max-width: 900px)');
+  function syncSide() { if (side) side.open = !narrow.matches; }
+  syncSide();
+  if (narrow.addEventListener) narrow.addEventListener('change', syncSide);
+  if (side) side.addEventListener('click', function (event) {
+    if (narrow.matches && event.target.closest('a')) side.open = false;
+  });
+
+  search.addEventListener('input', apply);
+  search.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { search.value = ''; apply(); }
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

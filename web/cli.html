@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Star CLI — commands</title>
+  <meta name="description" content="The star command line: run, build and check Star programs, and build a shop page from a store document." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css?v=4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4470c'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Tahoma' fill='white' text-anchor='middle'%3E%D8%B3%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <div class="logo">★</div>
+        <div>
+          <div class="brand-name">Star</div>
+          <div class="brand-sub">the command line</div>
+        </div>
+      </a>
+      <div class="top-links">
+        <a class="chip" href="./">Playground</a>
+        <a class="chip chip-accent" href="./star-compiler.zip" download>Download</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Star, on your machine.</h1>
+      <p>The compiler reads a <code>.satr</code> file, checks it, and writes plain JavaScript — the same language you just tried in the playground, with the same errors and line numbers.</p>
+    </section>
+
+    <section class="install" style="margin-top: 26px">
+      <div class="install-grid">
+        <ol class="steps">
+          <li><span>1</span> Install Node.js 18 or newer.</li>
+          <li><span>2</span> Unzip the folder and run <code>npm install -g .</code></li>
+          <li><span>3</span> Run <code>star run examples/calculator.satr</code></li>
+        </ol>
+        <div class="download-card">
+          <div class="dl-title">star-compiler-0.1.0.zip</div>
+          <div class="dl-note">CLI, four examples, tests, and a README in Arabic.</div>
+          <a class="download-btn" href="./star-compiler.zip" download>Download the compiler</a>
+          <div class="dl-links">
+            <a href="./demo/">Shop built by the compiler</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="commands">
+      <h2>Commands</h2>
+      <p class="lead">Four commands, no configuration.</p>
+      <div class="cmd-list">
+        <div class="cmd">
+          <h3>star run file.satr</h3>
+          <p>Compile the file and run it straight away.</p>
+          <pre>$ star run examples/calculator.satr
+add: 16
+subtract: 8
+multiply: 48
+divide: 3
+remainder: 0</pre>
+        </div>
+        <div class="cmd">
+          <h3>star build file.satr -o out.js</h3>
+          <p>Write the JavaScript to a file. Run it with <code>node out.js</code>, or load it in a page with a script tag.</p>
+          <pre>$ star build examples/functions.satr -o out.js
+built out.js (10 KB of JavaScript)
+$ node out.js
+Subtotal: 515
+VAT 14%: 72
+Total: 587</pre>
+        </div>
+        <div class="cmd">
+          <h3>star build shop.satr --web out/</h3>
+          <p>Build a shop page from a store document: <code>index.html</code>, <code>style.css</code> and <code>store.js</code>. Upload the folder anywhere.</p>
+          <pre>$ star build examples/shop.satr --web out
+built out/index.html — "فطير بابا", 3 sections, 6 items
+  files: index.html, style.css, store.js</pre>
+        </div>
+        <div class="cmd">
+          <h3>star check file.satr</h3>
+          <p>Check only. Prints every error with its line, the line itself, and a hint — nothing runs.</p>
+          <pre>$ star check broken.satr
+error broken.satr:3  Price "abc" is not a number
+  item "Cola" abc
+  hint: Prices are numbers only, for example: 175 or 12.5
+
+1 error</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Star · v0.1 · built by Arab Work</span>
+      <span><a href="./">Back to the playground</a></span>
+    </footer>
+  </div>
+</body>
+</html>
