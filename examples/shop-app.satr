@@ -1,0 +1,299 @@
+# بن الحارة — محل بن كامل في 5 صفحات
+# الرئيسية / المنتجات / تفاصيل المنتج / السلة / إتمام الأوردر
+
+page "بن الحارة — محمصة بن"
+  background "#FBF7F0"
+  font "Cairo"
+  color "#241C16"
+
+  header
+    title "بن الحارة" size 36 color "#2B1B12"
+    text "محمصة بن في الإسكندرية — بن بيتحمّص كل يوم، ويوصلك طازة" size 15 color "#6B5B4B"
+    row
+      link "products.html" text "المنتجات"
+      link "cart.html" text "السلة"
+      link "checkout.html" text "إتمام الأوردر"
+
+  section "ليه بن الحارة"
+    row
+      card "٤٨ ساعة" text "من التحميص لبابك"
+      card "٦ أنواع" text "بن وشاي وهيل"
+      card "تحميص على الطلب" text "تقول إحنا نحمّص"
+
+  section "الأكثر طلباً"
+    column "home-turki"
+      title "تركي محوج" size 20
+      text "بن غامق مع حبهان ومستكة، مطحون ناعم للفنجان" size 14
+      item "تركي محوج ٢٥٠ جم" 120 format "arabic"
+      link "product.html?p=turki" text "التفاصيل والطلب"
+    column "home-espresso"
+      title "إسبريسو" size 20
+      text "خليط ٧٠٪ أرابيكا و٣٠٪ روبوستا، كريما تقيلة" size 14
+      item "إسبريسو ٢٥٠ جم" 185 format "arabic"
+      link "product.html?p=espresso" text "التفاصيل والطلب"
+    column "home-french"
+      title "فرنساوي" size 20
+      text "تحميص متوسط، مناسب للفلتر والقهوة التركي" size 14
+      item "فرنساوي ٢٥٠ جم" 145 format "arabic"
+      link "product.html?p=french" text "التفاصيل والطلب"
+
+  section "إزاي تطلب"
+    text "١) اختار المنتج ٢) حدد الكمية ٣) راجع السلة ٤) اكتب بيانات التوصيل والأوردر بيتسجل عندنا" size 14
+    link "products.html" text "ابدأ من المنتجات"
+    link "cart.html" text "شوف السلة"
+
+page "المنتجات" file "products.html"
+  background "#FBF7F0"
+  font "Cairo"
+  color "#241C16"
+
+  header
+    title "منتجاتنا" size 30
+    text "كل الأسعار بالجنيه المصري، والوزن مكتوب جنب كل منتج" size 14 color "#6B5B4B"
+    row
+      link "index.html" text "الرئيسية"
+      link "cart.html" text "السلة"
+
+  section "بن"
+    row
+      column "p-turki" background "#FFFFFF" padding 14 radius 16 border 1
+        title "تركي محوج" size 18
+        text "٢٥٠ جم — بن غامق مع حبهان ومستكة" size 13 color "#6B5B4B"
+        text "١٢٠ جنيه" size 17 weight 800 color "#8A6A3F"
+        button "أضف تركي"
+        link "product.html?p=turki" text "التفاصيل والكمية"
+      column "p-espresso" background "#FFFFFF" padding 14 radius 16 border 1
+        title "إسبريسو" size 18
+        text "٢٥٠ جم — خليط أرابيكا وروبوستا للماكينة" size 13 color "#6B5B4B"
+        text "١٨٥ جنيه" size 17 weight 800 color "#8A6A3F"
+        button "أضف إسبريسو"
+        link "product.html?p=espresso" text "التفاصيل والكمية"
+    row
+      column "p-french" background "#FFFFFF" padding 14 radius 16 border 1
+        title "فرنساوي" size 18
+        text "٢٥٠ جم — تحميص متوسط للفلتر" size 13 color "#6B5B4B"
+        text "١٤٥ جنيه" size 17 weight 800 color "#8A6A3F"
+        button "أضف فرنساوي"
+        link "product.html?p=french" text "التفاصيل والكمية"
+      column "p-plain" background "#FFFFFF" padding 14 radius 16 border 1
+        title "بن سادة" size 18
+        text "٥٠٠ جم — بن خالص من غير إضافات" size 13 color "#6B5B4B"
+        text "٢١٠ جنيه" size 17 weight 800 color "#8A6A3F"
+        button "أضف بن سادة"
+        link "product.html?p=plain" text "التفاصيل والكمية"
+
+  section "حاجات تانية"
+    row
+      column "p-cardamom" background "#FFFFFF" padding 14 radius 16 border 1
+        title "هيل مطحون" size 18
+        text "١٠٠ جم — هيل أخضر مطحون طازة" size 13 color "#6B5B4B"
+        text "٦٠ جنيه" size 17 weight 800 color "#8A6A3F"
+        button "أضف هيل"
+        link "product.html?p=cardamom" text "التفاصيل والكمية"
+      column "p-tea" background "#FFFFFF" padding 14 radius 16 border 1
+        title "شاي أسود بالليمون" size 18
+        text "٢٠٠ جم — شاي كيني ناعم مع قشر ليمون" size 13 color "#6B5B4B"
+        text "٧٥ جنيه" size 17 weight 800 color "#8A6A3F"
+        button "أضف شاي"
+        link "product.html?p=tea" text "التفاصيل والكمية"
+
+  section "السلة"
+    total "cart" field "price" times "qty" text "إجمالي اللي في السلة" format "arabic thousands"
+    row
+      link "cart.html" text "افتح السلة"
+      link "index.html" text "رجوع للرئيسية"
+
+page "تفاصيل المنتج" file "product.html"
+  background "#FBF7F0"
+  font "Cairo"
+  color "#241C16"
+
+  header
+    title "تفاصيل المنتج" size 26
+    row
+      link "products.html" text "كل المنتجات"
+      link "cart.html" text "السلة"
+
+  column "d-turki"
+    title "تركي محوج" size 24
+    text "بن غامق محمص على مرحلتين، مع حبهان ومستكة مطحونين مع البن. الوزن ٢٥٠ جم." size 14
+    text "١٢٠ جنيه" size 18 weight 800 color "#8A6A3F"
+    form "اطلب تركي"
+      select "الكمية" name "qty"
+        option "١ كيس" value 1
+        option "٢ كيس" value 2
+        option "٣ أكياس" value 3
+      send "أضف تركي للسلة"
+
+  column "d-espresso"
+    title "إسبريسو" size 24
+    text "خليط ٧٠٪ أرابيكا و٣٠٪ روبوستا، تحميص غامق، مطحون للماكينة. الوزن ٢٥٠ جم." size 14
+    text "١٨٥ جنيه" size 18 weight 800 color "#8A6A3F"
+    form "اطلب إسبريسو"
+      select "الكمية" name "qty"
+        option "١ كيس" value 1
+        option "٢ كيس" value 2
+        option "٣ أكياس" value 3
+      send "أضف إسبريسو للسلة"
+
+  column "d-french"
+    title "فرنساوي" size 24
+    text "تحميص متوسط، مناسب للفلتر والتقطير. الوزن ٢٥٠ جم." size 14
+    text "١٤٥ جنيه" size 18 weight 800 color "#8A6A3F"
+    form "اطلب فرنساوي"
+      select "الكمية" name "qty"
+        option "١ كيس" value 1
+        option "٢ كيس" value 2
+        option "٣ أكياس" value 3
+      send "أضف فرنساوي للسلة"
+
+  column "d-plain"
+    title "بن سادة" size 24
+    text "بن خالص من غير إضافات، تختار درجة التحميص في الملاحظات. الوزن ٥٠٠ جم." size 14
+    text "٢١٠ جنيه" size 18 weight 800 color "#8A6A3F"
+    form "اطلب بن سادة"
+      select "الكمية" name "qty"
+        option "١ كيس" value 1
+        option "٢ كيس" value 2
+        option "٣ أكياس" value 3
+      send "أضف بن سادة للسلة"
+
+  column "d-cardamom"
+    title "هيل مطحون" size 24
+    text "هيل أخضر مطحون طازة، بيخلي القهوة التركي أحلى. الوزن ١٠٠ جم." size 14
+    text "٦٠ جنيه" size 18 weight 800 color "#8A6A3F"
+    form "اطلب هيل"
+      select "الكمية" name "qty"
+        option "١ كيس" value 1
+        option "٢ كيس" value 2
+        option "٣ أكياس" value 3
+      send "أضف هيل للسلة"
+
+  column "d-tea"
+    title "شاي أسود بالليمون" size 24
+    text "شاي كيني ناعم مع قشر ليمون مجفف. الوزن ٢٠٠ جم." size 14
+    text "٧٥ جنيه" size 18 weight 800 color "#8A6A3F"
+    form "اطلب شاي"
+      select "الكمية" name "qty"
+        option "١ كيس" value 1
+        option "٢ كيس" value 2
+        option "٣ أكياس" value 3
+      send "أضف شاي للسلة"
+
+  text "لو محتاج حاجة مش موجودة، كلّمنا على واتساب." size 13 color "#6B5B4B"
+
+page "السلة" file "cart.html"
+  background "#FBF7F0"
+  font "Cairo"
+  color "#241C16"
+
+  header
+    title "السلة" size 30
+    text "راجع اللي طلبته، امسح اللي مش عايزه، وبعدين كمّل بيانات التوصيل" size 14 color "#6B5B4B"
+    row
+      link "products.html" text "كمّل تسوق"
+      link "index.html" text "الرئيسية"
+
+  section "اللي في السلة"
+    text "الكمية × السعر" size 12 color "#8A7F70"
+    list "cart" empty "السلة فاضية — اختار من المنتجات" delete "امسح" meta "details"
+    total "cart" field "price" times "qty" text "الإجمالي" format "arabic thousands"
+    total "cart" field "qty" text "عدد القطع" format "arabic"
+
+  section "كمّل"
+    button "إتمام الأوردر"
+    text "الأوردر بيتسجل على الجهاز، وهنكلمك على الموبايل لتأكيد التوصيل." size 13 color "#6B5B4B"
+
+page "إتمام الأوردر" file "checkout.html"
+  background "#FBF7F0"
+  font "Cairo"
+  color "#241C16"
+
+  header
+    title "إتمام الأوردر" size 30
+    text "اكتب بياناتك، والأوردر هيتسجل بالسلة اللي فيها." size 14 color "#6B5B4B"
+    row
+      link "cart.html" text "رجوع للسلة"
+      link "products.html" text "المنتجات"
+
+  section "بيانات التوصيل"
+    form "أوردر جديد"
+      input "الاسم" name "name" required placeholder "اسمك بالكامل"
+      input "الموبايل" name "phone" type "tel" required placeholder "01xxxxxxxxx"
+      input "العنوان" name "address" required placeholder "المحافظة والشارع ورقم العمارة"
+      input "ملاحظات" name "notes" type "textarea" placeholder "تحميص غامق، مطحون ناعم، وقت التوصيل…"
+      send "أكد الأوردر"
+    text "شكراً! أوردرك اتسجل، وهنكلمك على الموبايل." size 16 weight 800 color "#1F6F4F"
+
+  section "الإجمالي"
+    total "cart" field "price" times "qty" text "الإجمالي" format "arabic thousands"
+    total "cart" field "qty" text "عدد القطع" format "arabic"
+
+on click "أضف تركي"
+  add to "cart" name "تركي محوج ٢٥٠ جم" price 120 qty 1 line 120 details "١ × 120 جنيه"
+  go "cart.html"
+
+on click "أضف إسبريسو"
+  add to "cart" name "إسبريسو ٢٥٠ جم" price 185 qty 1 line 185 details "١ × 185 جنيه"
+  go "cart.html"
+
+on click "أضف فرنساوي"
+  add to "cart" name "فرنساوي ٢٥٠ جم" price 145 qty 1 line 145 details "١ × 145 جنيه"
+  go "cart.html"
+
+on click "أضف بن سادة"
+  add to "cart" name "بن سادة ٥٠٠ جم" price 210 qty 1 line 210 details "١ × 210 جنيه"
+  go "cart.html"
+
+on click "أضف هيل"
+  add to "cart" name "هيل مطحون ١٠٠ جم" price 60 qty 1 line 60 details "١ × 60 جنيه"
+  go "cart.html"
+
+on click "أضف شاي"
+  add to "cart" name "شاي أسود بالليمون ٢٠٠ جم" price 75 qty 1 line 75 details "١ × 75 جنيه"
+  go "cart.html"
+
+on click "إتمام الأوردر"
+  go "checkout.html"
+
+on send "أضف تركي للسلة"
+  add to "cart" name "تركي محوج ٢٥٠ جم" price 120 qty number (field "qty") line 120 * number (field "qty") details text (number (field "qty")) + " × 120 جنيه"
+
+on send "أضف إسبريسو للسلة"
+  add to "cart" name "إسبريسو ٢٥٠ جم" price 185 qty number (field "qty") line 185 * number (field "qty") details text (number (field "qty")) + " × 185 جنيه"
+
+on send "أضف فرنساوي للسلة"
+  add to "cart" name "فرنساوي ٢٥٠ جم" price 145 qty number (field "qty") line 145 * number (field "qty") details text (number (field "qty")) + " × 145 جنيه"
+
+on send "أضف بن سادة للسلة"
+  add to "cart" name "بن سادة ٥٠٠ جم" price 210 qty number (field "qty") line 210 * number (field "qty") details text (number (field "qty")) + " × 210 جنيه"
+
+on send "أضف هيل للسلة"
+  add to "cart" name "هيل مطحون ١٠٠ جم" price 60 qty number (field "qty") line 60 * number (field "qty") details text (number (field "qty")) + " × 60 جنيه"
+
+on send "أضف شاي للسلة"
+  add to "cart" name "شاي أسود بالليمون ٢٠٠ جم" price 75 qty number (field "qty") line 75 * number (field "qty") details text (number (field "qty")) + " × 75 جنيه"
+
+on send "أكد الأوردر"
+  add to "orders" name field "name" phone field "phone" address field "address" notes field "notes" pieces "السلة" total 0
+  clear "cart"
+  hide "أوردر جديد"
+  show "شكراً! أوردرك اتسجل، وهنكلمك على الموبايل."
+
+hide "شكراً! أوردرك اتسجل، وهنكلمك على الموبايل."
+
+hide "d-turki"
+hide "d-espresso"
+hide "d-french"
+hide "d-plain"
+hide "d-cardamom"
+hide "d-tea"
+
+show "d-turki" if query "p" == "turki"
+show "d-espresso" if query "p" == "espresso"
+show "d-french" if query "p" == "french"
+show "d-plain" if query "p" == "plain"
+show "d-cardamom" if query "p" == "cardamom"
+show "d-tea" if query "p" == "tea"
+show "d-turki" if query "p" == ""
+
