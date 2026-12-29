@@ -4,9 +4,11 @@
 
 **أمر واحد في السطر. الكلمات إنجليزي، واللي بيتكتب على الشاشة عربي. ولو حبيت، نفس الملف يطلع محل كامل بخمس صفحات.**
 
-[جرّبها في المتصفح](https://satr-lang.surge.sh/) · [الحلقات الثمانية](https://satr-lang.surge.sh/learn/) · [الدوكس الكاملة](https://satr-lang.surge.sh/docs/) · [مثال المحل بخمس صفحات](https://satr-lang.surge.sh/shop/)
+[ابدأ هنا](https://satr-lang.surge.sh/start/) · [جرّبها في المتصفح](https://satr-lang.surge.sh/) · [الحلقات الثمانية](https://satr-lang.surge.sh/learn/) · [دليل اللغة PDF](https://satr-lang.surge.sh/guide.pdf) · [الدوكس الكاملة](https://satr-lang.surge.sh/docs/) · [مثال المحل بخمس صفحات](https://satr-lang.surge.sh/shop/)
 
 ![Star playground](docs/screenshots/playground.png)
+
+> **جديد هنا؟** [ابدأ هنا](https://satr-lang.surge.sh/start/) — صفحة واحدة فيها إيه هي Star في ٣ سطور، واللي بتعمله فعلاً، والحلقات الثمانية، و[دليل اللغة PDF](https://satr-lang.surge.sh/guide.pdf).
 
 ## إيه هي Star؟
 
@@ -259,7 +261,9 @@ src/spec.mjs      تعريف اللغة: كل كلمة بشرحها ومثاله
 src/cli.mjs       أوامر التيرمنال
 examples/         أمثلة جاهزة: calculator, calculator-app, functions, guess, landing, shop, page-shop, shop-app, masarify
 test/             التستات الكاملة
-web/              الموقع اللي على النت: البلاي جراوند والدوكس والتيرمنال
+web/              الموقع اللي على النت: البلاي جراوند والدوكس والتيرمنال وصفحة ابدأ هنا
+web/start/        صفحة «ابدأ هنا» — الباب الواحد للتعريف باللغة
+web/guide.pdf     دليل اللغة الكامل (PDF، ١٣ فصل)
 tools/            اللي بيبني الدوكس والكتاب من src/spec.mjs
 docs/screenshots/ صور الموقع اللي في الـ README
 ```
@@ -280,7 +284,7 @@ docs/screenshots/ صور الموقع اللي في الـ README
 
 **One instruction per line. English keywords, Arabic on the screen. And if you want, the same file builds a five-page shop.**
 
-[Try it in the browser](https://satr-lang.surge.sh/) · [The eight video episodes](https://satr-lang.surge.sh/learn/) · [Full docs](https://satr-lang.surge.sh/docs/) · [Five-page shop demo](https://satr-lang.surge.sh/shop/)
+[Start here](https://satr-lang.surge.sh/start/) · [Try it in the browser](https://satr-lang.surge.sh/) · [The eight video episodes](https://satr-lang.surge.sh/learn/) · [Language guide PDF](https://satr-lang.surge.sh/guide.pdf) · [Full docs](https://satr-lang.surge.sh/docs/) · [Five-page shop demo](https://satr-lang.surge.sh/shop/)
 
 Star is a tiny programming language. Every keyword is English, the text you put on screen is whatever you write — Arabic, English, anything. One instruction per line, and indentation decides what belongs to what, the way HTML nests tags.
 
