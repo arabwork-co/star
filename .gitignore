@@ -21,3 +21,7 @@ Thumbs.db
 .env.*
 *.local
 *.log
+
+# surge deploy artifacts
+web/CNAME
+web/.surge/

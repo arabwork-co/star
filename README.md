@@ -4,7 +4,7 @@
 
 **أمر واحد في السطر. الكلمات إنجليزي، واللي بيتكتب على الشاشة عربي. ولو حبيت، نفس الملف يطلع محل كامل بخمس صفحات.**
 
-[جرّبها في المتصفح](https://satr-lang.surge.sh/) · [الدوكس الكاملة](https://satr-lang.surge.sh/docs/) · [مثال المحل بخمس صفحات](https://satr-lang.surge.sh/shop/)
+[جرّبها في المتصفح](https://satr-lang.surge.sh/) · [الحلقات الثمانية](https://satr-lang.surge.sh/learn/) · [الدوكس الكاملة](https://satr-lang.surge.sh/docs/) · [مثال المحل بخمس صفحات](https://satr-lang.surge.sh/shop/)
 
 ![Star playground](docs/screenshots/playground.png)
 
@@ -201,6 +201,23 @@ node bin\star.mjs build examples\shop-app.satr --web out
 
 ![الدوكس](docs/screenshots/docs.png)
 
+## حلقات الشرح
+
+ثمان حلقات بالعربي، بالترتيب، كل واحدة بتعلّمك حاجة واحدة. وكود كل حلقة جاهز تجربه في المحرر من صفحة [تعلّم Star](https://satr-lang.surge.sh/learn).
+
+القناة: [Arab work code على يوتيوب](https://www.youtube.com/@mohanedmohamed-w7p)
+
+| # | الحلقة | بتعلّمك إيه |
+| --- | --- | --- |
+| ١ | [السعر و الكميه](https://www.youtube.com/watch?v=4wcHSiaN7gg) | الإجمالي من السعر × الكمية |
+| ٢ | [المتغيرات و الانواع](https://www.youtube.com/watch?v=H25h4YoWJow) | الرقم والنص و true/false، وإزاي تسمّي القيمة |
+| ٣ | [الشروط](https://www.youtube.com/watch?v=gKcofAcOj00) | if / else — البرنامج ياخد قرار |
+| ٤ | [التكرار](https://www.youtube.com/watch?v=6XlFsjabPfQ) | repeat و while — نفس الأمر كذا مرة |
+| ٥ | [الدوال](https://www.youtube.com/watch?v=yj_GbDOIz8o) | function / return — حساب متكرر مرة واحدة |
+| ٦ | [اول صفحه](https://www.youtube.com/watch?v=Va5xRmI4zsE) | أول صفحة كاملة بـ page |
+| ٧ | [بناء محل و أسعاره](https://www.youtube.com/watch?v=EbMG7UMrWYM) | ملف store بأقسام وأصناف وأسعار |
+| ٨ | [من صفحه الي تطبيق ويب](https://www.youtube.com/watch?v=ZhcRNWhR8to) | أكتر من صفحة ولينكات بينهم |
+
 ## الأخطاء
 
 الكمبايلر بيقولك رقم الأمر ونصه وإيه اللي تصلحه:
@@ -263,7 +280,7 @@ docs/screenshots/ صور الموقع اللي في الـ README
 
 **One instruction per line. English keywords, Arabic on the screen. And if you want, the same file builds a five-page shop.**
 
-[Try it in the browser](https://satr-lang.surge.sh/) · [Full docs](https://satr-lang.surge.sh/docs/) · [Five-page shop demo](https://satr-lang.surge.sh/shop/)
+[Try it in the browser](https://satr-lang.surge.sh/) · [The eight video episodes](https://satr-lang.surge.sh/learn/) · [Full docs](https://satr-lang.surge.sh/docs/) · [Five-page shop demo](https://satr-lang.surge.sh/shop/)
 
 Star is a tiny programming language. Every keyword is English, the text you put on screen is whatever you write — Arabic, English, anything. One instruction per line, and indentation decides what belongs to what, the way HTML nests tags.
 
@@ -372,6 +389,10 @@ node bin/star.mjs build examples/shop-app.satr --web out
 The live build is at [satr-lang.surge.sh/shop](https://satr-lang.surge.sh/shop).
 
 ![Five-page shop](docs/screenshots/shop.png)
+
+## Videos
+
+Eight short episodes in Arabic, in order, each teaching one thing — and each episode's code opens ready to run in the playground: [satr-lang.surge.sh/learn](https://satr-lang.surge.sh/learn). Channel: [Arab work code](https://www.youtube.com/@mohanedmohamed-w7p).
 
 ## Tests
 
